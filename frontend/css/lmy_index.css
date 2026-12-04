@@ -1,0 +1,313 @@
+/*
+ * 姓名：刘美怡 | 学号：24002120211 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ */
+
+:root {
+  --lmy-green: #1f9d5f;
+  --lmy-green-deep: #12663d;
+  --lmy-green-soft: #e4f4ea;
+  --lmy-ink: #16251e;
+  --lmy-ink-soft: #5a6b62;
+  --lmy-paper: #f6f9f5;
+  --lmy-line: rgba(31, 157, 95, 0.16);
+  --lmy-radius-lg: 28px;
+  --lmy-radius-md: 18px;
+  --lmy-shadow: 0 24px 60px rgba(22, 60, 42, 0.12);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+  color: var(--lmy-ink);
+  background:
+    radial-gradient(1200px 600px at 12% -10%, #e8f6ee 0%, rgba(232, 246, 238, 0) 60%),
+    radial-gradient(900px 500px at 88% 8%, #eef7e9 0%, rgba(238, 247, 233, 0) 55%),
+    linear-gradient(180deg, var(--lmy-paper) 0%, #eef4ee 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 56px 24px;
+  overflow-x: hidden;
+}
+
+/* ---------- 背景层 ---------- */
+.lmy-bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lmy-bg-glow {
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.lmy-bg-glow--left {
+  left: -140px;
+  top: 8%;
+  background: #cdeed9;
+}
+
+.lmy-bg-glow--right {
+  right: -160px;
+  bottom: 2%;
+  background: #d8f0c9;
+}
+
+/* ---------- 主体 ---------- */
+.lmy-shell {
+  position: relative;
+  z-index: 1;
+  width: min(960px, 100%);
+  background: rgba(255, 255, 255, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: var(--lmy-radius-lg);
+  box-shadow: var(--lmy-shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  padding: 56px clamp(24px, 5vw, 64px) 36px;
+  animation: lmy-rise 0.7s ease-out both;
+}
+
+@keyframes lmy-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- 头部 ---------- */
+.lmy-header {
+  text-align: center;
+}
+
+.lmy-header__tag {
+  display: inline-block;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  text-indent: 0.28em;
+  color: var(--lmy-green-deep);
+  background: var(--lmy-green-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+
+.lmy-header__title {
+  margin-top: 22px;
+  font-size: clamp(44px, 7vw, 68px);
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  background: linear-gradient(120deg, #123c27 0%, var(--lmy-green) 62%, #4cc98a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.lmy-header__subtitle {
+  margin-top: 12px;
+  font-size: 14px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--lmy-ink-soft);
+}
+
+.lmy-meta {
+  list-style: none;
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lmy-meta__item {
+  font-size: 13px;
+  color: #33503f;
+  background: #fff;
+  border: 1px solid var(--lmy-line);
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+
+/* ---------- 导航 ---------- */
+.lmy-nav {
+  margin-top: 44px;
+  padding-top: 30px;
+  border-top: 1px dashed var(--lmy-line);
+}
+
+.lmy-nav__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.lmy-nav__title {
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--lmy-ink);
+}
+
+.lmy-nav__title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin-right: 10px;
+  vertical-align: -2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--lmy-green), #6fd6a3);
+}
+
+.lmy-nav__count {
+  font-size: 12px;
+  color: var(--lmy-ink-soft);
+  letter-spacing: 0.08em;
+}
+
+.lmy-nav__list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.lmy-nav__card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--lmy-line);
+  border-radius: var(--lmy-radius-md);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.lmy-nav__card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(31, 157, 95, 0.5);
+  box-shadow: 0 16px 30px rgba(24, 90, 58, 0.12);
+}
+
+.lmy-nav__card:focus-visible {
+  outline: 2px solid var(--lmy-green);
+  outline-offset: 3px;
+}
+
+.lmy-nav__index {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lmy-green-deep);
+  background: var(--lmy-green-soft);
+  border-radius: 12px;
+  letter-spacing: 0.04em;
+}
+
+.lmy-nav__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lmy-nav__name {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.lmy-nav__desc {
+  font-size: 12px;
+  color: var(--lmy-ink-soft);
+  letter-spacing: 0.04em;
+}
+
+.lmy-nav__arrow {
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--lmy-green);
+  transition: transform 0.25s ease;
+}
+
+.lmy-nav__card:hover .lmy-nav__arrow {
+  transform: translateX(4px);
+}
+
+.lmy-nav__tip {
+  margin-top: 18px;
+  font-size: 12px;
+  color: var(--lmy-ink-soft);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 页脚 ---------- */
+.lmy-footer {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid var(--lmy-line);
+  text-align: center;
+  font-size: 12px;
+  color: #7c8c83;
+  letter-spacing: 0.08em;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .lmy-shell {
+    padding: 36px 20px 26px;
+    border-radius: 22px;
+  }
+
+  .lmy-nav__list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lmy-shell {
+    animation: none;
+  }
+
+  .lmy-nav__card,
+  .lmy-nav__arrow {
+    transition: none;
+  }
+}
