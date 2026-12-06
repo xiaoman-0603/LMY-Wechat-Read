@@ -1,0 +1,1631 @@
+/*
+ * 姓名：刘美怡 | 学号：24002120211 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：移动端样式（已去除 PC 大屏适配）
+ */
+
+/* ================= 全局重置与基础样式 ================= */
+.lmy_icon {
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.15em;
+  fill: currentColor;
+  overflow: hidden;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    background-color: #dcdcdc;
+    /* 偏灰底色 */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.lmy_app-container {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background-color: #f4f5f7;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: none; /* PC全屏去掉手机外阴影 */
+}
+
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+/* ===== 响应式适配：PC大屏自适应 ===== */
+
+
+/* ================= 公共组件 ================= */
+/* 底部导航栏 */
+.lmy_bottom-nav {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    height: 56px;
+    background-color: #fff;
+    border-top: 1px solid #eaeaea;
+    flex-shrink: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    z-index: 10;
+}
+
+/* 四个主页面：液态玻璃悬浮导航 */
+.lmy_glass-page .lmy_bottom-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: calc(10px + env(safe-area-inset-bottom));
+    height: 50px;
+    padding-bottom: 0;
+    border: 1px solid rgba(80, 80, 80, 0.12);
+    border-radius: 25px;
+    background:
+        linear-gradient(120deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0) 42%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.06));
+    -webkit-backdrop-filter: blur(10px) saturate(90%);
+    backdrop-filter: blur(10px) saturate(90%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.2),
+                0 8px 24px rgba(0, 0, 0, 0.12);
+    z-index: 30;
+}
+
+/* 当前选中项上方的透明胶囊 */
+.lmy_glass-page .lmy_nav-item {
+    position: relative;
+}
+
+.lmy_glass-page .lmy_nav-item > * {
+    position: relative;
+    z-index: 1;
+}
+
+.lmy_glass-page .lmy_nav-item.lmy_active::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 76px;
+    height: 40px;
+    transform: translate(-50%, -50%);
+    border-radius: 20px;
+    background: linear-gradient(150deg, rgba(120, 120, 120, 0.12), rgba(120, 120, 120, 0.12));
+    border: 1px solid rgba(80, 80, 80, 0.12);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
+    backdrop-filter: blur(12px) saturate(160%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55),
+                0 2px 8px rgba(0, 0, 0, 0.04);
+    animation: lmy_pill_bounce 300ms cubic-bezier(0.34, 1.25, 0.64, 1);
+    transition: transform 140ms ease-out;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 小胶囊随页面切换轻轻弹入 */
+@keyframes lmy_pill_bounce {
+    0% {
+        transform: translate(-50%, -50%) scale(0.94);
+    }
+    60% {
+        transform: translate(-50%, -50%) scale(1.02);
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* 按下微微放大，松开缓慢恢复 */
+.lmy_glass-page .lmy_bottom-nav {
+    transition: transform 140ms ease-out;
+}
+
+.lmy_glass-page .lmy_bottom-nav.lmy_nav-press {
+    transform: scale(1.025);
+    transition-duration: 120ms;
+}
+
+/* 按下时小胶囊比大胶囊稍微夸张一点 */
+.lmy_glass-page .lmy_bottom-nav.lmy_nav-press .lmy_nav-item.lmy_active::before {
+    transform: translate(-50%, -50%) scale(1.4);
+    transition-duration: 120ms;
+}
+
+/* 悬浮导航会覆盖内容，底部留出空间 */
+.lmy_glass-page .lmy_content-scroll {
+    padding-bottom: 86px;
+}
+
+.lmy_nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    text-decoration: none;
+    color: #999;
+    font-size: 10px;
+    height: 100%;
+}
+
+.lmy_nav-item.lmy_active {
+    color: #2a7fff;
+}
+
+.lmy_nav-icon {
+    font-size: 20px;
+    margin-bottom: 2px;
+    font-style: normal;
+    fill: currentColor;
+}
+.lmy_nav-item svg.lmy_nav-icon {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+    stroke: currentColor;
+}
+.lmy_nav-item svg.lmy_nav-icon * {
+    fill: currentColor !important;
+    stroke: currentColor !important;
+}
+
+/* 顶部搜索框 */
+.lmy_header {
+    padding: 12px 16px 8px;
+    background-color: #f4f5f7;
+    flex-shrink: 0;
+}
+
+.lmy_search-bar {
+    display: flex;
+    align-items: center;
+    background-color: #e6e7e9;
+    border-radius: 999px;
+    padding: 5px 14px;
+}
+
+.lmy_search-icon {
+    width: 16px;
+    height: 16px;
+    fill: #999;              /* 图标线条颜色 */
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+
+.lmy_search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    color: #333;
+    font-size: 14px;
+}
+
+.lmy_search-input::placeholder {
+    color: #999;
+    font-size: 12px;
+}
+
+.lmy_search-divider {
+    width: 1px;
+    height: 16px;
+    background-color: #d1d1d1;
+    margin: 0 12px;
+}
+
+.lmy_search-action {
+    color: #5c5c5c;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* 书籍封面网格 */
+.lmy_book-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    column-gap: 16px;
+    row-gap: 26px;
+}
+
+.lmy_book-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.lmy_book-cover-wrap { 
+    position: relative; 
+    width: 100%; 
+    aspect-ratio: 3 / 4; 
+    border-radius: 0; /* 取消圆角 */
+    overflow: hidden; 
+    background-color: #e0e0e0; 
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08); 
+}
+
+/* 书架页书籍封面不显示阴影 */
+.lmy_shelf-page .lmy_book-cover-wrap {
+    box-shadow: none;
+}
+
+/* 阅读页书籍封面不显示阴影 */
+.lmy_discover-page .lmy_book-cover-wrap {
+    box-shadow: none;
+}
+
+
+.lmy_book-placeholder-text {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #aaa;
+    text-align: center;
+}
+
+/* =========【修改1：书名加粗】========= */
+.lmy_book-title {
+    margin-top: 8px;
+    font-size: 11px;
+    color: #333;
+    line-height: 1.4;
+    font-weight: bold;
+    /* 加粗 */
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 书架页书名降低字重，字体保持不变 */
+.lmy_shelf-page .lmy_book-title {
+    font-weight: 500;
+}
+
+/* 通用卡片 */
+.lmy_card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: none;
+}
+
+.lmy_content-scroll {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 16px 20px;
+}
+
+/* ================= 1. 主页（书架页）专属样式 ================= */
+/* 搜索胶囊与下方书架之间留出更多距离 */
+.lmy_shelf-page .lmy_header {
+    padding-bottom: 18px;
+}
+/* =========【修改2：书架、导入、选择文字改为灰色】========= */
+.lmy_toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px 15px;
+    flex-shrink: 0;
+}
+
+.lmy_toolbar-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #717171;
+}
+
+/*书架文字灰色，取消粗体 */
+.lmy_toolbar-actions {
+    display: flex;
+    gap: 16px;
+}
+
+.lmy_toolbar-btn {
+    font-size: 14px;
+    color: #666;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+/* =========【修改3：分类标签，删掉蓝色下划线！】========= */
+.lmy_category-scroll {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0 16px;
+    margin-bottom: 16px;
+    flex-shrink: 0;
+}
+
+.lmy_category-item {
+    font-size: 14px;
+    color: #969696;
+    margin-right: 30px;
+    padding-bottom: 8px;
+    position: relative;
+    text-decoration: none;
+}
+
+.lmy_category-item.lmy_active {
+    color: #2a7fff;
+    font-weight: normal;
+}
+
+/* active仅文字变蓝，不加粗 */
+.lmy_category-item.lmy_active::after {
+    content: none;
+}
+
+/* 移除底部蓝条！ */
+
+.lmy_finish-tag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background-color: #ffb342;
+    /* 变淡的橙色，不再深橙 */
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-bottom-left-radius: 0px;
+    /* 取消圆角 */
+}
+
+/* ================= 2. 阅读/发现页专属样式 ================= */
+/* 搜索胶囊与下方标签之间留一点距离 */
+.lmy_discover-page .lmy_header {
+    padding-bottom: 12px;
+}
+.lmy_tab-scroll {
+    display: flex;
+    overflow-x: auto;
+    white-space: nowrap;
+    padding: 0 16px;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+}
+
+.lmy_tab-item {
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #797979;
+    margin-right: 12px;
+    padding: 4px 12px;
+    background-color: #fff;
+    border-radius: 16px;
+    text-decoration: none;
+    border: none;
+}
+
+.lmy_tab-item.lmy_active {
+    color: #ff4d4f;
+    background-color: #fff5f5;
+}
+
+.lmy_reading-cards {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+    max-width: 640px;
+    height: 100px;
+    margin-bottom: 24px;
+    align-items: stretch;
+    overflow-x: auto;
+    overflow-y: hidden;
+}
+
+.lmy_reading-stat {
+    flex: 0 0 160px;
+    min-width: 0;
+    background-color: #fff;
+    border-radius: 6px;
+    padding: 8px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: none;
+}
+
+.lmy_stat-title {
+    font-size: 10px;
+    line-height: 1.3;
+    color: #838383;
+    margin-bottom: 4px;
+}
+
+.lmy_stat-value {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 600;
+    color: #111;
+}
+
+.lmy_stat-unit {
+    font-size: 12px;
+    font-weight: normal;
+}
+
+.lmy_stat-days {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    line-height: 1.2;
+}
+
+.lmy_day-item {
+    font-size: 10px;
+    color: #b7b7b7;
+    text-align: center;
+}
+
+/* 最近阅读：不显示卡片容器，只展示书架中的全部书封，随整行一起横向滑动 */
+.lmy_recent-books {
+    flex: 0 0 auto;
+    background-color: transparent;
+    border-radius: 0;
+    padding: 0;
+    display: flex;
+    align-items: stretch;
+    gap: 7px;
+    box-shadow: none;
+}
+
+.lmy_recent-book-cover {
+    flex: 0 0 auto;
+    width: 75px;
+    height: 100%;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #e0e0e0;
+}
+
+.lmy_section-header {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #222;
+}
+
+.lmy_book-tag {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 10px;
+    padding: 2px 0;
+    text-align: center;
+    backdrop-filter: blur(2px);
+}
+.lmy_tag-blue {
+    background: #2a7fff;
+}
+.lmy_tag-green {
+    background: #00b578;
+}
+/* 新增：书籍列表和按钮之间的空隙 */
+.lmy_book-grid-readpage {
+    margin-bottom: 24px;
+}
+.lmy_refresh-btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background-color: #ebebeb;
+    border-radius: 8px;
+    text-align: center;
+    color: #6b6b6b;
+    font-size: 12px;
+    font-weight: 500;
+    border: none;
+    margin-top: 16px;  /* ↑ 新增上边距，拉开和上面书籍的距离 */
+    margin-bottom: 20px;
+    text-decoration: none;
+    transition: transform 140ms ease, background-color 140ms ease;
+}
+
+.lmy_refresh-btn:active {
+    transform: scale(0.985);
+    background-color: #e1e3e6;
+}
+
+/* 换一批：点击时只有按钮闪白 */
+.lmy_refresh-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+.lmy_refresh-btn.lmy_flash-white::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    animation: lmy_btn_flash 320ms ease-out;
+}
+
+@keyframes lmy_btn_flash {
+    0% {
+        opacity: 0;
+    }
+    30% {
+        opacity: 0.85;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* 换一批：每本书沿自身中线 180° 翻转 */
+#lmy-recommend-list {
+    perspective: 900px;
+}
+
+#lmy-recommend-list .lmy_book-item {
+    perspective: 900px;
+}
+
+.lmy_flip-inner {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
+    transition: transform 520ms cubic-bezier(0.45, 0.05, 0.25, 1);
+}
+
+.lmy_flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.lmy_flip-face--back {
+    transform: rotateY(180deg);
+}
+
+.lmy_flip-face .lmy_book-cover-wrap {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+}
+
+.lmy_flip-inner.lmy_flip-active {
+    transform: rotateY(180deg);
+}
+
+#lmy-recommend-list .lmy_book-item:nth-child(2) .lmy_flip-inner {
+    transition-delay: 45ms;
+}
+
+#lmy-recommend-list .lmy_book-item:nth-child(3) .lmy_flip-inner {
+    transition-delay: 90ms;
+}
+
+#lmy-recommend-list .lmy_book-item:nth-child(4) .lmy_flip-inner {
+    transition-delay: 135ms;
+}
+
+#lmy-recommend-list .lmy_book-item:nth-child(5) .lmy_flip-inner {
+    transition-delay: 180ms;
+}
+
+#lmy-recommend-list .lmy_book-item:nth-child(6) .lmy_flip-inner {
+    transition-delay: 225ms;
+}
+
+/* ===== 换一批下方的六个频道卡片 ===== */
+.lmy_channel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.lmy_channel-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 56px;
+    padding: 8px 6px;
+    background-color: #fff;
+    border-radius: 8px;
+    color: #333;
+    text-decoration: none;
+}
+
+.lmy_wing-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.lmy_channel-card--wings {
+    gap: 6px;
+}
+
+.lmy_channel-wing {
+    width: 16px;
+    height: 24px;
+    color: #222;
+    flex-shrink: 0;
+}
+
+.lmy_channel-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.05;
+}
+
+.lmy_channel-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    color: #222;
+    letter-spacing: 0.5px;
+}
+
+.lmy_channel-name--strong {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+}
+
+.lmy_channel-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.lmy_channel-name {
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.lmy_channel-sub {
+    font-size: 10px;
+    color: #999;
+    white-space: nowrap;
+}
+
+
+/* ================= 3. 书友页专属样式 ================= */
+.lmy_top-tabs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 0;
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 500;
+    color: #666;
+}
+
+.lmy_top-tab {
+    margin: 0 20px;
+    padding-bottom: 4px;
+    cursor: pointer;
+    position: relative;
+}
+
+.lmy_top-tab.lmy_active {
+    color: #2a7fff;
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.lmy_sub-tabs {
+    display: flex;
+    align-items: center;
+    background-color: #eaeaea;
+    border-radius: 20px;
+    padding: 2px;               /* 上下再缩：4px→2px，整体更细 */
+    margin: 0 16px 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.lmy_sub-tab {
+    font-size: 14px;
+    color: #666;
+    flex: 1;                 /* 五个按钮均分，吃满竖线左侧空间 */
+    text-align: center;
+    padding: 4px 0;
+    margin-right: 0;          /* 去掉大 margin，避免溢出 */
+    background-color: transparent;
+    border-radius: 14px;
+    text-decoration: none;
+}
+.lmy_icon-plus {
+    flex-shrink: 0;
+    font-size: 16px;
+    font-weight: 300;
+    padding: 4px 12px;
+    margin-left: auto;
+    color: #666;
+    position: relative;          /* 配合 ::before 画竖线 */
+}
+
+.lmy_sub-tab.lmy_active {
+    background-color: #fff;
+    color: #000;
+    font-weight: 600;
+}
+
+.lmy_icon-plus::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    height: 16px;                /* 固定 16px 高的竖线，居中 */
+    background-color: #ccc;
+}
+
+
+.lmy_post-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    box-shadow: none;
+}
+
+.lmy_post-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.lmy_avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ccc;
+    margin-right: 12px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    color: #fff;
+    overflow: hidden;
+}
+
+.lmy_post-meta {
+    flex: 1;
+}
+
+.lmy_post-author {
+    font-size: 13px;
+    color: #c09453;        /* 金色，H.lmy_F. 那个颜色 */
+    font-weight: 500;
+}
+
+.lmy_post-time {
+    font-size: 12px;
+    color: #999;
+    float: right;
+}
+
+.lmy_post-content {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    word-wrap: break-word;
+}
+
+.lmy_post-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+
+.lmy_post-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    font-size: 11px;
+    color: #6e6e6e;
+    background-color: #f2f2f2;
+    padding: 4px 12px;
+    border-radius: 16px;
+    text-decoration: none;
+}
+
+.lmy_post-tag-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    fill: currentColor;
+}
+
+
+.lmy_post-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+}
+
+.lmy_action-btn {
+    display: flex;
+    align-items: center;
+    color: #999;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.lmy_action-icon {
+    margin-right: 4px;
+    font-size: 16px;
+}
+
+.lmy_action-btn svg.lmy_action-icon {
+    width: 18px;
+    height: 18px;
+    fill: #999;
+    margin-right: 4px;
+}
+
+.lmy_action-count {
+    color: #999;
+}
+
+/* 点赞选中：爱心与数字变红 */
+.lmy_action-btn.lmy_liked,
+.lmy_action-btn.lmy_liked .lmy_action-count {
+    color: #ff4d4f;
+}
+
+.lmy_action-btn.lmy_liked svg.lmy_action-icon {
+    fill: #ff4d4f;
+}
+
+/* ================= 4. 我/个人中心专属样式 ================= */
+.lmy_header-icons {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px;
+    font-size: 20px;
+    color: #333;
+    flex-shrink: 0;
+}
+.lmy_header-icon {
+    width: 22px;
+    height: 22px;
+    fill: #333;
+}
+
+.lmy_user-info {
+    display: flex;
+    align-items: center;
+    padding: 0 16px 20px;
+    flex-shrink: 0;
+}
+
+.lmy_user-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #666;
+    margin-right: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    overflow: hidden; 
+}
+
+
+.lmy_user-name {
+    font-size: 17px;
+    font-weight: 500;
+    color: #222;
+    display: flex;
+    align-items: center;
+}
+
+.lmy_user-level {
+    display: inline-flex;
+    align-items: center;
+    margin-left: 8px;
+    background-color: #f2f3f5;
+    border: 1.5px solid #c0c3c8;
+    border-radius: 999px;
+    padding: 2px 10px 2px 4px;
+    font-size: 12px;
+    color: #555;
+    transform: translateY(3px);   /* 整个框+圆形下移 3px */
+}
+
+.lmy_level-star {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #888;
+    color: #fff;
+    display: flex;
+    align-items: center;      /* 先居中 */
+    justify-content: center;
+    margin-right: 4px;
+    overflow: hidden;
+}
+.lmy_star-char {
+    font-size: 11px;
+    line-height: 1;
+    margin-bottom: 6px;       /* 关键：把星号整体上移 3px，不再偏下 */
+}
+
+.lmy_user-arrow {
+    margin-left: auto;
+    color: #ccc;
+    font-size: 18px;
+}
+
+.lmy_vip-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.lmy_vip-left {
+    display: flex;
+    align-items: center;
+}
+
+.lmy_vip-icon {
+    width: 24px;               /* 由 32px 缩小，与文字同高 */
+    height: 24px;
+    background-color: #fadb14;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    margin-right: 10px;
+    font-size: 14px;           /* ∞ 符号缩小 */
+    line-height: 1;            /* 配合 flex 让 ∞ 严格居中 */
+}
+.lmy_vip-text {
+    font-size: 14px;           /* “成为付费会员”缩小（原 16px） */
+    font-weight: 500;
+}
+.lmy_vip-right {
+    font-size: 11px;           /* “首月特惠 9 元/月”缩小（原 13px） */
+    color: #666;
+    display: flex;
+    align-items: center;
+}
+.lmy_vip-price {
+    color: #3b3b3b;
+    font-size: 16px;           /* “9”缩小（原 16px） */
+    font-weight: 600;
+    margin: 0 2px;
+}
+.lmy_vip-right.lmy_vip-detail-active {
+    font-size: 14px;           /* “今日到期/到期日”放大（原 11px） */
+    font-weight: 500;          /* 字重稍微加重 */
+    color: #747474;               /* 保持灰色 */
+}
+
+
+.lmy_grid-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.lmy_grid-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;   /* 由 center 改为 flex-start */
+    box-shadow: none;
+}
+
+.lmy_grid-card-icon {
+    margin-right: 12px;         /* 图标单独设置，控制与文字盒子的间距 */
+    font-size: 22px;
+    flex-shrink: 0;             /* 图标不缩放 */
+}
+.lmy_grid-card-icon.lmy_yellow { color: #fadb14; }
+.lmy_grid-card-icon.lmy_orange { color: #ff7a45; }
+
+/* 新增：文字盒子，标题和副标题在这里垂直排列，天然对齐 */
+.lmy_grid-card-text {
+    display: flex;
+    flex-direction: column;
+}
+.lmy_grid-card-title {
+    font-size: 14px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+}
+.lmy_grid-card-sub {
+    font-size: 11px;
+    color: #999;
+    margin-top: 1px;
+}
+
+
+
+.lmy_stats-list {
+    padding: 0;
+}
+
+.lmy_stats-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+}
+
+.lmy_stats-row-left {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.lmy_stats-row-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: #ff7a45;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 12px;
+    margin-right: 12px;
+}
+
+.lmy_stats-row-icon.lmy_blue {
+    background-color: #2a7fff;
+}
+
+.lmy_stats-row-right {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+}
+
+.lmy_stats-row-right .lmy_sub-text {
+    font-size: 11px;
+    color: #999;
+    font-weight: normal;
+    margin-left: 4px;
+}
+
+/* 排行榜提示：与“首月特惠”样式一致 */
+.lmy_stats-row-right.lmy_rank-note {
+    font-size: 11px;
+    color: #666;
+    font-weight: normal;
+}
+
+/* 阅读时长上栏的“小时 / 分钟”单位：与排行榜提示一致，灰色更深 */
+.lmy_time-label {
+    font-size: 11px;
+    color: #666;
+    font-weight: normal;
+}
+
+.lmy_data-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+.lmy_data-item {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: flex-start;    /* 图标与文字顶部对齐，不再上下居中 */
+    box-shadow: none;
+}
+/* 图标：圆形彩色背景，单独修饰 */
+.lmy_data-item-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 15px;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+.lmy_data-item-icon.lmy_green { background-color: #3ecf8e; }   /* 在读 青绿 */
+.lmy_data-item-icon.lmy_blue { background-color: #2a7fff; }     /* 读完 蓝 */
+.lmy_data-item-icon.lmy_lightblue { background-color: #40a9ff; }/* 笔记 亮蓝 */
+.lmy_data-item-icon.lmy_purple { background-color: #7b9cff; }    /* 订阅 淡紫蓝 */
+/* 右侧文字盒子：标题 + 累计小字，垂直对齐 */
+.lmy_data-item-text {
+    display: flex;
+    flex-direction: column;
+}
+.lmy_data-item-title {
+    font-size: 14px;
+    font-weight: 500;           /* 黑体 */
+    color: #222;
+}
+.lmy_data-item-sub {
+    font-size: 11px;
+    color: #999;                /* 灰色小字 */
+    margin-top: 1px;
+}
+
+
+.lmy_list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    font-size: 15px;
+    text-decoration: none;
+    color: #333;
+}
+
+.lmy_list-item-left {
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.lmy_list-item-icon {
+    margin-right: 12px;
+    font-size: 18px;
+    color: #2a7fff;
+}
+
+.lmy_list-item-right {
+    color: #999;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+/* 书籍封面统一裁切 */
+.lmy_book-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* ===== 登录 / 游客状态 ===== */
+[hidden] {
+    display: none !important;
+}
+
+.lmy_guest-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* 登录后的头像：固定 60px 圆形，避免按原图尺寸放大显示 */
+.lmy_user-avatar > img {
+    display: block;
+    width: 60px;
+    height: 60px;
+    flex: 0 0 60px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.lmy_user-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: 8px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #2a7fff;
+    background-color: #eef4ff;
+    border: 1px solid #d6e4ff;
+    border-radius: 999px;
+}
+
+.lmy_user-badge::before {
+    content: "◈";
+    font-size: 10px;
+}
+
+.lmy_login-entry {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    margin-left: auto;
+    font-size: 11px;
+    color: #999;
+    text-decoration: none;
+}
+
+/* ===== 空书架引导 ===== */
+.lmy_empty-shelf {
+    min-height: 100%;
+    padding: 40px 32px;
+    text-align: center;
+}
+
+.lmy_empty-shelf:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lmy_empty-shelf-text {
+    font-family: "Noto Sans SC", "Source Han Sans SC", "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #3f3f3f;
+}
+
+.lmy_empty-shelf-text + .lmy_empty-shelf-text {
+    margin-top: 5px;
+}
+
+/* ================= 5. 图书详情页 ================= */
+.lmy_book-item {
+    text-decoration: none;
+    color: inherit;
+}
+
+.lmy_detail-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background-color: #f4f5f7;
+    flex-shrink: 0;
+}
+
+.lmy_detail-back {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    line-height: 1;
+    color: #333;
+    text-decoration: none;
+}
+
+.lmy_detail-header-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+}
+
+.lmy_detail-header-space {
+    width: 32px;
+}
+
+.lmy_detail-loading {
+    padding: 60px 0;
+    text-align: center;
+    font-size: 14px;
+    color: #999;
+}
+
+.lmy_detail-hero {
+    display: flex;
+    gap: 16px;
+    margin-top: 4px;
+    padding: 20px 16px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+.lmy_detail-cover-wrap {
+    width: 112px;
+    height: 150px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    background-color: #e0e0e0;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.lmy_detail-cover {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.lmy_detail-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.lmy_detail-title {
+    font-size: 20px;
+    line-height: 1.35;
+    color: #111;
+}
+
+.lmy_detail-author {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+.lmy_detail-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.lmy_detail-tag {
+    padding: 2px 10px;
+    font-size: 11px;
+    color: #2a7fff;
+    background-color: #eef4ff;
+    border: 1px solid #d6e4ff;
+    border-radius: 999px;
+}
+
+.lmy_detail-rating {
+    margin-top: auto;
+    font-size: 26px;
+    font-weight: 600;
+    color: #ff7a45;
+    line-height: 1.1;
+}
+
+.lmy_detail-rating-label {
+    margin-left: 6px;
+    font-size: 11px;
+    font-weight: normal;
+    color: #999;
+}
+
+.lmy_detail-progress {
+    margin-top: 16px;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+.lmy_detail-progress-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.lmy_detail-progress-bar {
+    height: 6px;
+    border-radius: 999px;
+    background-color: #eef1f5;
+    overflow: hidden;
+}
+
+.lmy_detail-progress-bar > span {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background-color: #2a7fff;
+    transition: width 0.3s ease;
+}
+
+.lmy_detail-section {
+    margin-top: 16px;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+.lmy_detail-section-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #222;
+    margin-bottom: 10px;
+}
+
+.lmy_detail-intro {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #555;
+}
+
+.lmy_detail-actions {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0 8px;
+}
+
+.lmy_detail-btn {
+    flex: 1;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.lmy_detail-btn--ghost {
+    background-color: #e6e7e9;
+    color: #555;
+}
+
+.lmy_detail-btn--primary {
+    background-color: #2a7fff;
+    color: #fff;
+}
+
+.lmy_empty-shelf-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72%;
+    max-width: 280px;
+    height: 40px;
+    margin: 0 auto;
+    border: none;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.lmy_empty-shelf-btn--primary {
+    margin-top: 45px;
+    background-color: #4a90e2;
+    color: #fff;
+}
+
+.lmy_empty-shelf-btn--ghost {
+    margin-top: 14px;
+    background-color: #eef2f7;
+    color: #4a90e2;
+}
+
+.lmy_empty-tip {
+    grid-column: 1 / -1;
+    padding: 40px 0;
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+}
+/* ===== 充值币 / 福利 / 勋章图标（本地图片） ===== */
+.lmy_grid-card-icon-img {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+}
+
+.lmy_user-badge-img {
+    display: block;
+    height: 24px;
+    width: auto;
+    margin-left: 8px;
+}
+/* 付费会员图标（本地图片） */
+.lmy_vip-icon-img {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+/* 读书排行榜 / 阅读时长图标（本地图片） */
+.lmy_stats-row-icon-img {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+/* 在读 / 读完 / 笔记 / 订阅图标（本地图片） */
+.lmy_data-item-icon-img {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+/* 书单 / 关注图标（本地图片） */
+.lmy_list-item-icon-img {
+    width: 26px;
+    height: 26px;
+    margin-right: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+/* 福利卡片文字之间的竖线分隔（前端绘制） */
+.lmy_sub-divider {
+    display: inline-block;
+    width: 1px;
+    height: 11px;
+    margin: 0 5px;
+    background-color: #ddd;
+    vertical-align: middle;
+}
+/* 关注行：人数与微信朋友提示，分别对齐排行榜提示和本月分钟样式 */
+.lmy_follow-count {
+    font-size: 11px;
+    color: #666;
+    font-weight: normal;
+}
+
+.lmy_follow-note {
+    font-size: 11px;
+    color: #999;
+    font-weight: normal;
+    margin-top: 2px;
+}
+/* 书单 / 关注数字与单位样式：数字同阅读时长，单位同排行榜提示 */
+.lmy_stat-num {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+.lmy_unit-note {
+    font-size: 11px;
+    color: #666;
+    font-weight: normal;
+}

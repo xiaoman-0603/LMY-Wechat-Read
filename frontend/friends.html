@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：书友页，动态内容由后端接口驱动
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信读书-书友-lmy-211</title>
+  <script src="fonts/iconfont/iconfont.js"></script>
+  <link rel="stylesheet" href="css/lmy_app.css">
+</head>
+<body>
+  <div class="lmy_app-container lmy_glass-page">
+    <div class="lmy_top-tabs">
+      <div class="lmy_top-tab">有声书</div>
+      <div class="lmy_top-tab lmy_active">书友</div>
+    </div>
+
+    <div class="lmy_sub-tabs">
+      <a href="#" class="lmy_sub-tab lmy_active">推荐</a>
+      <a href="#" class="lmy_sub-tab">关注</a>
+      <a href="#" class="lmy_sub-tab">闲聊</a>
+      <a href="#" class="lmy_sub-tab">话题</a>
+      <a href="#" class="lmy_sub-tab">我的</a>
+      <a href="#" class="lmy_sub-tab lmy_icon-plus">+</a>
+    </div>
+
+    <div class="lmy_content-scroll" id="lmy-post-list"></div>
+
+    <div class="lmy_bottom-nav">
+      <a href="discover.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054099"></use>
+        </svg>
+        <span>阅读</span>
+      </a>
+      <a href="shelf.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061187"></use>
+        </svg>
+        <span>书架</span>
+      </a>
+      <a href="friends.html" class="lmy_nav-item lmy_active">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054309"></use>
+        </svg>
+        <span>书友</span>
+      </a>
+      <a href="profile.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061188"></use>
+        </svg>
+        <span>我</span>
+      </a>
+    </div>
+  </div>
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_friends.js"></script>
+</body>
+</html>

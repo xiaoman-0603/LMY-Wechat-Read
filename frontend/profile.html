@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：个人中心（我）页，登录/游客状态由后端数据决定
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信读书-我-lmy-211</title>
+  <script src="fonts/iconfont/iconfont.js"></script>
+  <link rel="stylesheet" href="css/lmy_app.css">
+</head>
+<body>
+  <div class="lmy_app-container lmy_glass-page">
+    <div class="lmy_header-icons">
+      <svg class="lmy_header-icon" aria-hidden="true">
+        <use xlink:href="#icon-xin"></use>
+      </svg>
+      <svg class="lmy_header-icon" aria-hidden="true">
+        <use xlink:href="#icon-tiaojie-copy"></use>
+      </svg>
+    </div>
+
+    <div class="lmy_user-info">
+      <div class="lmy_user-avatar">
+        <img id="lmy-profile-avatar" src="images/头像.jpg" alt="用户头像" hidden>
+        <svg id="lmy-profile-avatar-guest" class="lmy_guest-avatar" viewBox="0 0 60 60" aria-hidden="true">
+          <circle cx="30" cy="30" r="30" fill="#ececec"></circle>
+          <circle cx="30" cy="23" r="9" fill="#ffffff"></circle>
+          <path d="M12 52 C14 40 22 34 30 34 C38 34 46 40 48 52 Z" fill="#ffffff"></path>
+        </svg>
+      </div>
+      <div class="lmy_user-name">
+        <span id="lmy-profile-name">游客</span>
+        <img class="lmy_user-badge-img" id="lmy-profile-badge" src="images/33.png" alt="用户等级">
+      </div>
+      <a href="login.html" class="lmy_login-entry" id="lmy-profile-login">点击登录 <span aria-hidden="true">›</span></a>
+    </div>
+
+    <div class="lmy_content-scroll">
+      <div class="lmy_card lmy_vip-card">
+        <div class="lmy_vip-left">
+          <img class="lmy_vip-icon-img" src="images/44.png" alt="付费会员">
+          <div class="lmy_vip-text" id="lmy-vip-title">成为付费会员</div>
+        </div>
+        <div class="lmy_vip-right" id="lmy-vip-detail">
+          首月特惠 <span class="lmy_vip-price">9</span> 元/月
+        </div>
+      </div>
+
+      <div class="lmy_grid-cards">
+        <div class="lmy_grid-card">
+          <img class="lmy_grid-card-icon-img" src="images/11.png" alt="充值币">
+          <div class="lmy_grid-card-text">
+            <div class="lmy_grid-card-title">充值币</div>
+            <div class="lmy_grid-card-sub">余额 <span id="lmy-coin-balance">0.00</span></div>
+          </div>
+        </div>
+        <div class="lmy_grid-card">
+          <img class="lmy_grid-card-icon-img" src="images/22.png" alt="福利">
+          <div class="lmy_grid-card-text">
+            <div class="lmy_grid-card-title">福利</div>
+            <div class="lmy_grid-card-sub"><span id="lmy-welfare-days">0天</span><span class="lmy_sub-divider"></span><span>赠币 <span id="lmy-gift-coin">0.00</span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lmy_card lmy_stats-list">
+        <div class="lmy_stats-row">
+          <div class="lmy_stats-row-left">
+            <img class="lmy_stats-row-icon-img" src="images/55.png" alt="读书排行榜"> 读书排行榜
+          </div>
+          <div class="lmy_stats-row-right lmy_rank-note" id="lmy-rank-note">本周尚未开始阅读</div>
+        </div>
+        <div class="lmy_stats-row">
+          <div class="lmy_stats-row-left">
+            <img class="lmy_stats-row-icon-img" src="images/66.png" alt="阅读时长"> 阅读时长
+          </div>
+          <div class="lmy_stats-row-right">
+            <div class="lmy_reading-time"><span id="lmy-stat-hours">0</span> <span class="lmy_time-label">小时</span>
+            <span id="lmy-stat-minutes">0</span> <span class="lmy_time-label">分钟</span></div>
+            <div class="lmy_sub-text" style="text-align:right;" id="lmy-stat-month">本月 0 分钟</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lmy_data-grid">
+        <div class="lmy_data-item">
+          <img class="lmy_data-item-icon-img" src="images/77.png" alt="在读">
+          <div class="lmy_data-item-text">
+            <div class="lmy_data-item-title">在读</div>
+            <div class="lmy_data-item-sub" id="lmy-stat-reading">暂无在读的书</div>
+          </div>
+        </div>
+        <div class="lmy_data-item">
+          <img class="lmy_data-item-icon-img" src="images/88.png" alt="读完">
+          <div class="lmy_data-item-text">
+            <div class="lmy_data-item-title">读完</div>
+            <div class="lmy_data-item-sub" id="lmy-stat-finished">暂无读完的书</div>
+          </div>
+        </div>
+        <div class="lmy_data-item">
+          <img class="lmy_data-item-icon-img" src="images/99.png" alt="笔记">
+          <div class="lmy_data-item-text">
+            <div class="lmy_data-item-title">笔记</div>
+            <div class="lmy_data-item-sub" id="lmy-stat-notes">尚未留下笔记</div>
+          </div>
+        </div>
+        <div class="lmy_data-item">
+          <img class="lmy_data-item-icon-img" src="images/00.png" alt="订阅">
+          <div class="lmy_data-item-text">
+            <div class="lmy_data-item-title">订阅</div>
+            <div class="lmy_data-item-sub" id="lmy-stat-subscribe">尚未上架</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lmy_card" style="padding: 0; overflow: hidden; margin-bottom: 0;">
+        <a href="#" class="lmy_list-item">
+          <div class="lmy_list-item-left"><img class="lmy_list-item-icon-img" src="images/111.png" alt="书单"> 书单</div>
+          <div class="lmy_list-item-right"><span class="lmy_stat-num" id="lmy-stat-booklist">0</span> <span class="lmy_unit-note">个</span></div>
+        </a>
+        <a href="#" class="lmy_list-item">
+          <div class="lmy_list-item-left"><img class="lmy_list-item-icon-img" src="images/222.png" alt="关注"> 关注</div>
+          <div class="lmy_list-item-right">
+            <div style="text-align: right;">
+              <div class="lmy_follow-count"><span class="lmy_stat-num" id="lmy-stat-follow">0</span> 人关注我</div>
+              <div class="lmy_follow-note"><span id="lmy-stat-friends">0</span> 位微信朋友正在阅读</div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="lmy_bottom-nav">
+      <a href="discover.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054099"></use>
+        </svg>
+        <span>阅读</span>
+      </a>
+      <a href="shelf.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061187"></use>
+        </svg>
+        <span>书架</span>
+      </a>
+      <a href="friends.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054309"></use>
+        </svg>
+        <span>书友</span>
+      </a>
+      <a href="profile.html" class="lmy_nav-item lmy_active">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061188"></use>
+        </svg>
+        <span>我</span>
+      </a>
+    </div>
+  </div>
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_profile.js"></script>
+</body>
+</html>

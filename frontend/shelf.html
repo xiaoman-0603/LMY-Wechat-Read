@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：书架页，登录/未登录状态由后端账号数据决定
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信读书-书架-lmy-211</title>
+  <script src="fonts/iconfont/iconfont.js"></script>
+  <link rel="stylesheet" href="css/lmy_app.css">
+</head>
+<body>
+  <div class="lmy_app-container lmy_shelf-page lmy_glass-page">
+    <div class="lmy_header">
+      <div class="lmy_search-bar">
+        <svg class="lmy_search-icon" aria-hidden="true">
+          <use xlink:href="#icon-meitiku06"></use>
+        </svg>
+        <input type="text" class="lmy_search-input" placeholder="">
+        <div class="lmy_search-divider"></div>
+        <a href="discover.html" class="lmy_search-action">书城</a>
+      </div>
+    </div>
+
+    <div class="lmy_toolbar">
+      <div class="lmy_toolbar-title">书架</div>
+      <div class="lmy_toolbar-actions">
+        <a href="#" class="lmy_toolbar-btn">⊕ 导入</a>
+      </div>
+    </div>
+
+    <div class="lmy_category-scroll">
+      <a href="#" class="lmy_category-item lmy_active">默认</a>
+      <a href="#" class="lmy_category-item">更新</a>
+      <a href="#" class="lmy_category-item">进度</a>
+      <a href="#" class="lmy_category-item">推荐值</a>
+      <a href="#" class="lmy_category-item">书名</a>
+      <a href="#" class="lmy_category-item">分类</a>
+      <a href="#" class="lmy_category-item">字数</a>
+      <a href="#" class="lmy_category-item">付费</a>
+    </div>
+
+    <div class="lmy_content-scroll">
+      <div class="lmy_book-grid" id="lmy-shelf-list" hidden></div>
+
+      <div class="lmy_empty-shelf" id="lmy-shelf-empty" hidden>
+        <p class="lmy_empty-shelf-text">重拾阅读的习惯</p>
+        <p class="lmy_empty-shelf-text">为生活埋下微小的信仰</p>
+        <a class="lmy_empty-shelf-btn lmy_empty-shelf-btn--primary" href="discover.html">去书城</a>
+        <button type="button" class="lmy_empty-shelf-btn lmy_empty-shelf-btn--ghost">导入书籍</button>
+      </div>
+    </div>
+
+    <div class="lmy_bottom-nav">
+      <a href="discover.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054099"></use>
+        </svg>
+        <span>阅读</span>
+      </a>
+      <a href="shelf.html" class="lmy_nav-item lmy_active">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061187"></use>
+        </svg>
+        <span>书架</span>
+      </a>
+      <a href="friends.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054309"></use>
+        </svg>
+        <span>书友</span>
+      </a>
+      <a href="profile.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061188"></use>
+        </svg>
+        <span>我</span>
+      </a>
+    </div>
+  </div>
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_shelf.js"></script>
+</body>
+</html>

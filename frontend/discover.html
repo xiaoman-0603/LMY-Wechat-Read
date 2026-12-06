@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：阅读/发现页，书籍与阅读数据全部由后端接口驱动
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>微信读书-阅读-lmy-211</title>
+  <script src="fonts/iconfont/iconfont.js"></script>
+  <link rel="stylesheet" href="css/lmy_app.css">
+</head>
+<body>
+  <!-- 榜单桂冠左右翅膀（供三张榜单卡片复用） -->
+  <svg class="lmy_wing-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="lmy-wing-left" viewBox="0 0 18 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+        <path d="M15 22c-6-1-10-6-10-12"></path>
+      </g>
+      <g fill="currentColor">
+        <ellipse cx="5.5" cy="7" rx="1.3" ry="2.4" transform="rotate(-35 5.5 7)"></ellipse>
+        <ellipse cx="5" cy="11.5" rx="1.3" ry="2.4" transform="rotate(-15 5 11.5)"></ellipse>
+        <ellipse cx="6.5" cy="15.5" rx="1.3" ry="2.4" transform="rotate(10 6.5 15.5)"></ellipse>
+        <ellipse cx="9.5" cy="18.5" rx="1.3" ry="2.4" transform="rotate(35 9.5 18.5)"></ellipse>
+      </g>
+    </symbol>
+    <symbol id="lmy-wing-right" viewBox="0 0 18 24">
+      <g transform="translate(-18 0)">
+        <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+          <path d="M21 22c6-1 10-6 10-12"></path>
+        </g>
+        <g fill="currentColor">
+          <ellipse cx="30.5" cy="7" rx="1.3" ry="2.4" transform="rotate(35 30.5 7)"></ellipse>
+          <ellipse cx="31" cy="11.5" rx="1.3" ry="2.4" transform="rotate(15 31 11.5)"></ellipse>
+          <ellipse cx="29.5" cy="15.5" rx="1.3" ry="2.4" transform="rotate(-10 29.5 15.5)"></ellipse>
+          <ellipse cx="26.5" cy="18.5" rx="1.3" ry="2.4" transform="rotate(-35 26.5 18.5)"></ellipse>
+        </g>
+      </g>
+    </symbol>
+  </svg>
+  <div class="lmy_app-container lmy_discover-page lmy_glass-page">
+    <div class="lmy_header">
+      <div class="lmy_search-bar">
+        <svg class="lmy_search-icon" aria-hidden="true">
+          <use xlink:href="#icon-meitiku06"></use>
+        </svg>
+        <input type="text" class="lmy_search-input" placeholder="">
+        <div class="lmy_search-divider"></div>
+        <a href="#" class="lmy_search-action">书城</a>
+      </div>
+    </div>
+
+    <div class="lmy_tab-scroll">
+      <a href="#" class="lmy_tab-item">分类 ›</a>
+      <a href="#" class="lmy_tab-item">榜单 ›</a>
+      <a href="#" class="lmy_tab-item">书单 ›</a>
+      <a href="#" class="lmy_tab-item">会员 ›</a>
+      <a href="#" class="lmy_tab-item">免费 ›</a>
+      <a href="#" class="lmy_tab-item">新书 ›</a>
+      <a href="#" class="lmy_tab-item">学生权益 ›</a>
+      <a href="#" class="lmy_tab-item">明亮时刻文学计划 ›</a>
+    </div>
+
+    <div class="lmy_content-scroll">
+      <div class="lmy_reading-cards">
+        <div class="lmy_reading-stat">
+          <div class="lmy_stat-title">本周阅读</div>
+          <div class="lmy_stat-value"><span id="lmy-week-minutes">0</span> <span class="lmy_stat-unit">分钟</span></div>
+          <div class="lmy_stat-days">
+            <div class="lmy_day-item">一</div>
+            <div class="lmy_day-item">二</div>
+            <div class="lmy_day-item">三</div>
+            <div class="lmy_day-item">四</div>
+            <div class="lmy_day-item">五</div>
+            <div class="lmy_day-item">六</div>
+            <div class="lmy_day-item">日</div>
+          </div>
+        </div>
+        <div class="lmy_recent-books" id="lmy-recent-books"></div>
+      </div>
+
+      <div class="lmy_section-header">为你推荐</div>
+      <div class="lmy_book-grid" id="lmy-recommend-list"></div>
+      <button type="button" class="lmy_refresh-btn" id="lmy-refresh-books">换一批</button>
+
+      <div class="lmy_channel-grid">
+        <a class="lmy_channel-card lmy_channel-card--wings" href="#">
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-left"></use>
+          </svg>
+          <span class="lmy_channel-name lmy_channel-name--strong">神作榜</span>
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-right"></use>
+          </svg>
+        </a>
+        <a class="lmy_channel-card lmy_channel-card--wings" href="#">
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-left"></use>
+          </svg>
+          <span class="lmy_channel-stack">
+            <span class="lmy_channel-kicker">神作</span>
+            <span class="lmy_channel-name lmy_channel-name--strong">潜力榜</span>
+          </span>
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-right"></use>
+          </svg>
+        </a>
+        <a class="lmy_channel-card lmy_channel-card--wings" href="#">
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-left"></use>
+          </svg>
+          <span class="lmy_channel-stack">
+            <span class="lmy_channel-kicker">2026</span>
+            <span class="lmy_channel-name lmy_channel-name--strong">总榜</span>
+          </span>
+          <svg class="lmy_channel-wing" viewBox="0 0 18 24" aria-hidden="true">
+            <use xlink:href="#lmy-wing-right"></use>
+          </svg>
+        </a>
+        <a class="lmy_channel-card" href="#">
+          <span class="lmy_channel-body">
+            <span class="lmy_channel-name">福利场</span>
+          </span>
+        </a>
+        <a class="lmy_channel-card" href="#">
+          <span class="lmy_channel-body">
+            <span class="lmy_channel-name">12月新书</span>
+            <span class="lmy_channel-sub">6939本书</span>
+          </span>
+        </a>
+        <a class="lmy_channel-card" href="#">
+          <span class="lmy_channel-body">
+            <span class="lmy_channel-name">有声书</span>
+            <span class="lmy_channel-sub">60688张专辑</span>
+          </span>
+        </a>
+      </div>
+    </div>
+
+    <div class="lmy_bottom-nav">
+      <a href="discover.html" class="lmy_nav-item lmy_active">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054099"></use>
+        </svg>
+        <span>阅读</span>
+      </a>
+      <a href="shelf.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061187"></use>
+        </svg>
+        <span>书架</span>
+      </a>
+      <a href="friends.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505054309"></use>
+        </svg>
+        <span>书友</span>
+      </a>
+      <a href="profile.html" class="lmy_nav-item">
+        <svg class="lmy_nav-icon" aria-hidden="true">
+          <use xlink:href="#icon-a-505061188"></use>
+        </svg>
+        <span>我</span>
+      </a>
+    </div>
+  </div>
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_discover.js"></script>
+</body>
+</html>
