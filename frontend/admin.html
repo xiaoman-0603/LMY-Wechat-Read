@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：后台管理系统（桌面端），书籍/用户/动态管理与数据仪表盘
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>后台管理-微信读书-lmy-211</title>
+  <link rel="stylesheet" href="css/lmy_admin.css" />
+</head>
+<body>
+  <!-- 无权限提示 -->
+  <div class="lmy_forbidden" id="lmy-admin-forbidden" hidden>
+    <h1>无后台访问权限</h1>
+    <p>当前账号不是管理员，请使用管理员账号（13800000001）登录后再访问。</p>
+    <a href="login.html?lmy_redirect=admin.html">去登录</a>
+    <a href="index.html">返回项目首页</a>
+  </div>
+
+  <div class="lmy_admin-app" id="lmy-admin-app" hidden>
+    <!-- 左侧菜单 -->
+    <aside class="lmy_admin-side">
+      <div class="lmy_admin-brand">
+        <span class="lmy_admin-logo">微</span>
+        <div class="lmy_admin-brand-text">
+          <strong>微信读书</strong>
+          <span>后台管理系统</span>
+        </div>
+      </div>
+
+      <nav class="lmy_admin-menu" aria-label="后台菜单">
+        <button type="button" class="lmy_menu-item lmy_active" data-view="dashboard">
+          <span class="lmy_menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1.6"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1.6"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1.6"></rect>
+              <rect x="14" y="14" width="7" height="7" rx="1.6"></rect>
+            </svg>
+          </span>仪表盘
+        </button>
+        <button type="button" class="lmy_menu-item" data-view="books">
+          <span class="lmy_menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4.8A2.8 2.8 0 0 1 6.8 2H20v20H6.8A2.8 2.8 0 0 1 4 19.2V4.8z"></path>
+              <path d="M8 2v20"></path>
+            </svg>
+          </span>书籍管理
+        </button>
+        <button type="button" class="lmy_menu-item" data-view="users">
+          <span class="lmy_menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="3.6"></circle>
+              <path d="M5 20c0-3.4 3.1-5.8 7-5.8s7 2.4 7 5.8"></path>
+            </svg>
+          </span>用户管理
+        </button>
+        <button type="button" class="lmy_menu-item" data-view="posts">
+          <span class="lmy_menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.6a8.4 8.4 0 0 1-8.4 8.4H5.2L3 22V11.6A8.4 8.4 0 0 1 11.4 3.2h1.2A8.4 8.4 0 0 1 21 11.6z"></path>
+              <path d="M8 10h8M8 14h5"></path>
+            </svg>
+          </span>动态管理
+        </button>
+        <button type="button" class="lmy_menu-item" data-view="shelves">
+          <span class="lmy_menu-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h4v16H4zM10 4h4v16h-4zM16 4h4v16h-4z"></path>
+            </svg>
+          </span>书架管理
+        </button>
+      </nav>
+
+      <div class="lmy_admin-side-foot">
+        <p class="lmy_admin-user" id="lmy-admin-name">管理员</p>
+        <div class="lmy_admin-side-links">
+          <a href="index.html">项目首页</a>
+          <button type="button" class="lmy_admin-logout" id="lmy-admin-logout">退出登录</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- 右侧主区域 -->
+    <main class="lmy_admin-main">
+      <header class="lmy_admin-topbar">
+        <div>
+          <h2 id="lmy-view-title">仪表盘</h2>
+          <p id="lmy-view-desc">站点内容与阅读数据的实时概览</p>
+        </div>
+        <div class="lmy_admin-topbar-right">
+          <span id="lmy-today"></span>
+          <a class="lmy_admin-toplink" href="index.html">首页</a>
+          <button type="button" class="lmy_admin-toplink lmy_admin-logout" id="lmy-admin-logout-mobile">退出</button>
+          <span class="lmy_admin-badge">管理员</span>
+        </div>
+      </header>
+
+      <div class="lmy_admin-body">
+        <!-- 仪表盘 -->
+        <section class="lmy_admin-view lmy_active" id="lmy-view-dashboard">
+          <div class="lmy_stat-grid">
+            <article class="lmy_stat-card">
+              <p class="lmy_stat-label">书籍总数</p>
+              <p class="lmy_stat-num" id="lmy-stat-books">0</p>
+              <p class="lmy_stat-foot">本</p>
+            </article>
+            <article class="lmy_stat-card">
+              <p class="lmy_stat-label">用户总数</p>
+              <p class="lmy_stat-num" id="lmy-stat-users">0</p>
+              <p class="lmy_stat-foot">人</p>
+            </article>
+            <article class="lmy_stat-card">
+              <p class="lmy_stat-label">书友动态</p>
+              <p class="lmy_stat-num" id="lmy-stat-posts">0</p>
+              <p class="lmy_stat-foot">条</p>
+            </article>
+            <article class="lmy_stat-card">
+              <p class="lmy_stat-label">累计点赞</p>
+              <p class="lmy_stat-num" id="lmy-stat-likes">0</p>
+              <p class="lmy_stat-foot">次</p>
+            </article>
+          </div>
+
+          <div class="lmy_chart-grid">
+            <section class="lmy_panel">
+              <header class="lmy_panel-head">
+                <h3>书籍分类占比</h3>
+                <span>按分类统计真实书籍数量</span>
+              </header>
+              <div class="lmy_donut-wrap">
+                <canvas id="lmy-donut-canvas" width="360" height="260"></canvas>
+                <ul class="lmy_donut-legend" id="lmy-donut-legend"></ul>
+              </div>
+            </section>
+
+            <section class="lmy_panel">
+              <header class="lmy_panel-head">
+                <h3>用户阅读时长排行</h3>
+                <span>累计阅读分钟数 Top 8</span>
+              </header>
+              <canvas id="lmy-bar-canvas" width="640" height="300"></canvas>
+            </section>
+          </div>
+        </section>
+
+        <!-- 书籍管理 -->
+        <section class="lmy_admin-view" id="lmy-view-books">
+          <div class="lmy_toolbar">
+            <div class="lmy_toolbar-left">
+              <input type="search" class="lmy_input" id="lmy-books-search" placeholder="搜索书名 / 作者 / 分类" />
+              <span class="lmy_total-tip" id="lmy-books-total">共 0 条</span>
+            </div>
+            <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-books-add">+ 新增书籍</button>
+          </div>
+          <div class="lmy_table-wrap">
+            <table class="lmy_table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;">ID</th>
+                  <th style="width: 72px;">封面</th>
+                  <th>书名</th>
+                  <th style="width: 130px;">作者</th>
+                  <th style="width: 90px;">分类</th>
+                  <th style="width: 80px;">推荐值</th>
+                  <th style="width: 90px;">字数(万)</th>
+                  <th style="width: 130px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="lmy-books-body"></tbody>
+            </table>
+          </div>
+          <div class="lmy_pager" id="lmy-books-pager"></div>
+        </section>
+
+        <!-- 用户管理 -->
+        <section class="lmy_admin-view" id="lmy-view-users">
+          <div class="lmy_toolbar">
+            <div class="lmy_toolbar-left">
+              <input type="search" class="lmy_input" id="lmy-users-search" placeholder="搜索手机号 / 昵称 / 用户名" />
+              <span class="lmy_total-tip" id="lmy-users-total">共 0 条</span>
+            </div>
+            <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-users-add">+ 新增用户</button>
+          </div>
+          <div class="lmy_table-wrap">
+            <table class="lmy_table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;">ID</th>
+                  <th style="width: 130px;">手机号</th>
+                  <th>昵称</th>
+                  <th style="width: 90px;">角色</th>
+                  <th style="width: 80px;">状态</th>
+                  <th style="width: 110px;">阅读时长(分)</th>
+                  <th style="width: 150px;">注册时间</th>
+                  <th style="width: 130px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="lmy-users-body"></tbody>
+            </table>
+          </div>
+          <div class="lmy_pager" id="lmy-users-pager"></div>
+        </section>
+
+        <!-- 动态管理 -->
+        <section class="lmy_admin-view" id="lmy-view-posts">
+          <div class="lmy_toolbar">
+            <div class="lmy_toolbar-left">
+              <input type="search" class="lmy_input" id="lmy-posts-search" placeholder="搜索内容 / 话题 / 作者昵称" />
+              <span class="lmy_total-tip" id="lmy-posts-total">共 0 条</span>
+            </div>
+            <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-posts-add">+ 新增动态</button>
+          </div>
+          <div class="lmy_table-wrap">
+            <table class="lmy_table">
+              <thead>
+                <tr>
+                  <th style="width: 56px;">ID</th>
+                  <th style="width: 140px;">作者</th>
+                  <th>内容</th>
+                  <th style="width: 130px;">话题</th>
+                  <th style="width: 70px;">点赞</th>
+                  <th style="width: 70px;">评论</th>
+                  <th style="width: 140px;">发布时间</th>
+                  <th style="width: 130px;">操作</th>
+                </tr>
+              </thead>
+              <tbody id="lmy-posts-body"></tbody>
+            </table>
+          </div>
+          <div class="lmy_pager" id="lmy-posts-pager"></div>
+        </section>
+
+        <!-- 书架管理 -->
+        <section class="lmy_admin-view" id="lmy-view-shelves">
+          <div id="lmy-shelf-users-panel">
+            <div class="lmy_toolbar">
+              <div class="lmy_toolbar-left">
+                <input type="search" class="lmy_input" id="lmy-shelves-search" placeholder="搜索用户昵称 / 手机号" />
+                <span class="lmy_total-tip" id="lmy-shelves-total">共 0 位用户</span>
+              </div>
+            </div>
+
+            <div class="lmy_table-wrap">
+              <table class="lmy_table">
+                <thead>
+                  <tr>
+                    <th class="lmy_col-id">ID</th>
+                    <th>用户</th>
+                    <th>手机号</th>
+                    <th>书架藏书</th>
+                    <th>注册时间</th>
+                    <th class="lmy_col-actions">操作</th>
+                  </tr>
+                </thead>
+                <tbody id="lmy-shelves-body"></tbody>
+              </table>
+            </div>
+            <div class="lmy_pager" id="lmy-shelves-pager"></div>
+          </div>
+
+          <div id="lmy-shelf-detail-panel" hidden>
+            <div class="lmy_shelf-detail-head">
+              <button type="button" class="lmy_btn lmy_btn--ghost" id="lmy-shelf-back">返回用户列表</button>
+              <div class="lmy_shelf-detail-user">
+                <h3 id="lmy-shelf-user-name">用户书架</h3>
+                <p id="lmy-shelf-user-meta"></p>
+              </div>
+              <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-shelf-add-btn">+ 添加书籍</button>
+            </div>
+
+            <div class="lmy_shelf-book-grid" id="lmy-shelf-books"></div>
+            <div class="lmy_pager" id="lmy-shelf-detail-pager"></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- 新增/编辑弹窗 -->
+  <div class="lmy_modal" id="lmy-modal" hidden>
+    <div class="lmy_modal-mask" data-close="1"></div>
+    <div class="lmy_modal-box" role="dialog" aria-modal="true">
+      <header class="lmy_modal-head">
+        <h3 id="lmy-modal-title">新增</h3>
+        <button type="button" class="lmy_modal-close" data-close="1" aria-label="关闭">×</button>
+      </header>
+      <form class="lmy_modal-form" id="lmy-modal-form" novalidate></form>
+    </div>
+  </div>
+
+  <div class="lmy_toast" id="lmy-toast" hidden></div>
+
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_admin.js"></script>
+</body>
+</html>

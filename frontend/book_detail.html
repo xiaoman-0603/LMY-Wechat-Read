@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
+  说明：图书详情页，数据由 /api/books/:id 提供
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>图书详情-微信读书-lmy-211</title>
+  <script src="fonts/iconfont/iconfont.js"></script>
+  <link rel="stylesheet" href="css/lmy_app.css">
+</head>
+<body>
+  <div class="lmy_app-container">
+    <div class="lmy_detail-header">
+      <a class="lmy_detail-back" href="discover.html" aria-label="返回">‹</a>
+      <h1 class="lmy_detail-header-title">图书详情</h1>
+      <span class="lmy_detail-header-space" aria-hidden="true"></span>
+    </div>
+
+    <div class="lmy_content-scroll">
+      <p class="lmy_detail-loading" id="lmy-detail-loading">加载中...</p>
+
+      <section class="lmy_detail-hero" id="lmy-detail-hero" hidden>
+        <div class="lmy_detail-cover-wrap">
+          <img class="lmy_detail-cover" id="lmy-detail-cover" alt="书籍封面">
+        </div>
+        <div class="lmy_detail-info">
+          <h2 class="lmy_detail-title" id="lmy-detail-title"></h2>
+          <p class="lmy_detail-author" id="lmy-detail-author"></p>
+          <div class="lmy_detail-tags" id="lmy-detail-tags"></div>
+          <p class="lmy_detail-rating">
+            <span id="lmy-detail-rating">0.0</span>
+            <span class="lmy_detail-rating-label">推荐值</span>
+          </p>
+        </div>
+      </section>
+
+      <section class="lmy_detail-progress" id="lmy-detail-progress" hidden>
+        <div class="lmy_detail-progress-head">
+          <span>我的阅读进度</span>
+          <span id="lmy-detail-progress-text">0%</span>
+        </div>
+        <div class="lmy_detail-progress-bar">
+          <span id="lmy-detail-progress-fill"></span>
+        </div>
+      </section>
+
+      <section class="lmy_detail-section" id="lmy-detail-section" hidden>
+        <h3 class="lmy_detail-section-title">内容简介</h3>
+        <p class="lmy_detail-intro" id="lmy-detail-intro"></p>
+      </section>
+
+      <div class="lmy_detail-actions">
+        <a class="lmy_detail-btn lmy_detail-btn--ghost" href="discover.html">返回发现</a>
+        <a class="lmy_detail-btn lmy_detail-btn--primary" href="shelf.html">前往书架</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_book_detail.js"></script>
+</body>
+</html>
