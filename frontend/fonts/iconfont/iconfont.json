@@ -1,0 +1,72 @@
+{
+  "id": "5243979",
+  "name": "微信",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "48785429",
+      "name": "1",
+      "font_class": "a-505054099",
+      "unicode": "e600",
+      "unicode_decimal": 58880
+    },
+    {
+      "icon_id": "48785430",
+      "name": "505054309",
+      "font_class": "a-505054309",
+      "unicode": "e602",
+      "unicode_decimal": 58882
+    },
+    {
+      "icon_id": "48785646",
+      "name": "505061187",
+      "font_class": "a-505061187",
+      "unicode": "e603",
+      "unicode_decimal": 58883
+    },
+    {
+      "icon_id": "48785647",
+      "name": "505061188",
+      "font_class": "a-505061188",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "2239102",
+      "name": "转发",
+      "font_class": "zhuanfa",
+      "unicode": "e628",
+      "unicode_decimal": 58920
+    },
+    {
+      "icon_id": "7708018",
+      "name": "爱心",
+      "font_class": "aixin",
+      "unicode": "e619",
+      "unicode_decimal": 58905
+    },
+    {
+      "icon_id": "13638679",
+      "name": "信",
+      "font_class": "xin",
+      "unicode": "e653",
+      "unicode_decimal": 58963
+    },
+    {
+      "icon_id": "48704774",
+      "name": "调节-copy",
+      "font_class": "tiaojie-copy",
+      "unicode": "e84d",
+      "unicode_decimal": 59469
+    },
+    {
+      "icon_id": "305997",
+      "name": "搜索",
+      "font_class": "meitiku06",
+      "unicode": "e601",
+      "unicode_decimal": 58881
+    }
+  ]
+}
