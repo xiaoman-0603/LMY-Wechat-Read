@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+  说明：登录页（移动端），按设计图一比一还原
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>登录-微信读书-lmy-211</title>
+  <link rel="stylesheet" href="css/lmy_login.css">
+</head>
+<body>
+  <div class="lmy_login-page">
+    <!-- 首屏：微信登录入口 -->
+    <section class="lmy_login-view" id="lmy-login-view">
+      <div class="lmy_brand">
+        <img class="lmy_brand-logo" src="images/000.png" alt="微信读书图标">
+        <h1 class="lmy_brand-name">微信读书</h1>
+      </div>
+
+      <div class="lmy_login-actions">
+        <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-wechat-login">微信登录</button>
+        <button type="button" class="lmy_btn lmy_btn--ghost" id="lmy-wechat-scan">微信扫码登录</button>
+        <div class="lmy_or">或</div>
+        <div class="lmy_links">
+          <a href="javascript:void(0)" class="lmy_link" id="lmy-account-login">账号登录</a>
+          <span class="lmy_link-divider">|</span>
+          <a href="shelf.html" class="lmy_link" id="lmy-try">直接试用</a>
+        </div>
+        <label class="lmy_agreement" for="lmy-agree">
+          <input type="checkbox" class="lmy_agree-input" id="lmy-agree">
+          <span class="lmy_agree-circle" aria-hidden="true"></span>
+          <span class="lmy_agree-text">已阅读并同意
+            <a href="javascript:void(0)" class="lmy_agree-link">用户协议</a> &amp;
+            <a href="javascript:void(0)" class="lmy_agree-link">隐私政策</a>
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 账号登录：手机号 + 密码 -->
+    <section class="lmy_form-view" id="lmy-form-view" hidden>
+      <div class="lmy_form-header">
+        <button type="button" class="lmy_back" id="lmy-back" aria-label="返回">‹</button>
+        <h2 class="lmy_form-title">账号登录</h2>
+      </div>
+      <p class="lmy_form-tip">使用手机号和密码登录</p>
+
+      <div class="lmy_field">
+        <label class="lmy_field-label" for="lmy-phone">手机号</label>
+        <input class="lmy_field-input" id="lmy-phone" type="tel" maxlength="11" inputmode="numeric"
+          placeholder="请输入手机号" autocomplete="username">
+        <p class="lmy_field-error" id="lmy-phone-error"></p>
+      </div>
+
+      <div class="lmy_field">
+        <label class="lmy_field-label" for="lmy-password">密码</label>
+        <input class="lmy_field-input" id="lmy-password" type="password" maxlength="20"
+          placeholder="请输入密码（至少 6 位）" autocomplete="current-password">
+        <p class="lmy_field-error" id="lmy-password-error"></p>
+      </div>
+
+      <button type="button" class="lmy_btn lmy_btn--primary lmy_submit" id="lmy-submit">登录</button>
+      <p class="lmy_form-error" id="lmy-form-error"></p>
+    </section>
+  </div>
+
+  <!-- 协议提示弹窗 -->
+  <div class="lmy_popup-mask" id="lmy-popup" hidden>
+    <div class="lmy_popup" role="dialog" aria-modal="true" aria-labelledby="lmy-popup-title">
+      <div class="lmy_popup-handle" aria-hidden="true"></div>
+      <h3 class="lmy_popup-title" id="lmy-popup-title">温馨提示</h3>
+      <p class="lmy_popup-desc">请阅读并同意<span class="lmy_popup-link">《用户协议》</span>和<span
+          class="lmy_popup-link">《隐私政策》</span></p>
+      <button type="button" class="lmy_btn lmy_btn--primary" id="lmy-popup-agree">同意</button>
+      <button type="button" class="lmy_btn lmy_btn--cancel" id="lmy-popup-cancel">取消</button>
+    </div>
+  </div>
+
+  <script src="js/lmy_api.js"></script>
+  <script src="js/lmy_auth.js"></script>
+</body>
+</html>

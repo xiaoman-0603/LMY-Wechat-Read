@@ -1,0 +1,402 @@
+/*
+ * 姓名：刘美怡 | 学号：24002120211 |
+ * 时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：登录页样式（还原微信读书登录页设计图）
+ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+  color: #222;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- 页面容器 ---------- */
+.lmy_login-page {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: #fff;
+  overflow: hidden;
+}
+
+/* ---------- 首屏 ---------- */
+.lmy_login-view {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  padding: 0 36px 30px;
+}
+
+.lmy_brand {
+  margin-top: 17vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lmy_brand-logo {
+  display: block;
+  width: 98px;
+  height: 98px;
+  object-fit: contain;
+}
+
+.lmy_brand-name {
+  margin-top: 19px;
+  font-family: "Noto Serif SC", "Source Han Serif SC", "思源宋体", "Songti SC", "STSong", "SimSun", serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: #111;
+}
+
+/* ---------- 登录操作区 ---------- */
+.lmy_login-actions {
+  margin-top: auto;
+  padding-top: 40px;
+}
+
+.lmy_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 52px;
+  border: none;
+  border-radius: 9px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.lmy_btn:active {
+  transform: scale(0.985);
+}
+
+/* 首屏两个登录选项按钮：宽度保持整行，高度降低 */
+.lmy_login-actions > .lmy_btn {
+  width: 100%;
+  height: 44px;
+}
+
+/* 微信登录 / 微信扫码登录 / 账号登录 / 直接试用 使用思源黑体，字号 12px */
+.lmy_login-actions > .lmy_btn,
+.lmy_links .lmy_link {
+  font-family: "Noto Sans SC", "Source Han Sans SC", "思源黑体", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.lmy_btn--primary {
+  background-color: #4a90e2;
+  color: #fff;
+  letter-spacing: 3px;
+}
+
+.lmy_btn--primary:hover {
+  background-color: #3f82d6;
+}
+
+.lmy_btn--primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.lmy_btn--ghost {
+  margin-top: 12px;
+  background-color: #fff;
+  border: 1px solid #e6e6e6;
+  color: #4a90e2;
+  letter-spacing: 1px;
+}
+
+.lmy_btn--ghost:hover {
+  background-color: #f7faff;
+}
+
+.lmy_btn--cancel {
+  margin-top: 10px;
+  background-color: #f2f2f4;
+  color: #333;
+}
+
+.lmy_or {
+  margin: 22px 0 14px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: #919191;
+}
+
+.lmy_links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.lmy_link {
+  font-size: 15px;
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+.lmy_link:hover {
+  text-decoration: underline;
+}
+
+.lmy_link-divider {
+  color: #d0d0d0;
+  font-size: 13px;
+}
+
+/* ---------- 协议勾选 ---------- */
+.lmy_agreement {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #9b9b9b;
+  cursor: pointer;
+  user-select: none;
+}
+
+.lmy_agree-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.lmy_agree-circle {
+  position: relative;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 1px solid #c8c8c8;
+  border-radius: 50%;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.lmy_agree-input:checked + .lmy_agree-circle {
+  background-color: #4a90e2;
+  border-color: #4a90e2;
+}
+
+.lmy_agree-input:checked + .lmy_agree-circle::after {
+  content: "";
+  position: absolute;
+  left: 3.5px;
+  top: 1.5px;
+  width: 4px;
+  height: 7px;
+  border: 1.5px solid #fff;
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
+
+.lmy_agree-input:focus-visible + .lmy_agree-circle {
+  outline: 2px solid rgba(74, 144, 226, 0.4);
+  outline-offset: 2px;
+}
+
+.lmy_agree-link {
+  color: #4a90e2;
+  text-decoration: none;
+}
+
+/* ---------- 账号登录表单 ---------- */
+.lmy_form-view {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 18px 36px 30px;
+  display: flex;
+  flex-direction: column;
+  animation: lmy-fade-in 0.3s ease both;
+}
+
+.lmy_form-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+}
+
+.lmy_back {
+  position: absolute;
+  left: -10px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  line-height: 1;
+  color: #333;
+  cursor: pointer;
+}
+
+.lmy_form-title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.lmy_form-tip {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  color: #9b9b9b;
+}
+
+.lmy_field {
+  margin-top: 26px;
+}
+
+.lmy_field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: #666;
+}
+
+.lmy_field-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid #e6e6e6;
+  border-radius: 9px;
+  background-color: #fafafa;
+  font-size: 16px;
+  font-family: inherit;
+  color: #222;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.lmy_field-input:focus {
+  border-color: #4a90e2;
+  background-color: #fff;
+}
+
+.lmy_field-error {
+  min-height: 18px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: #e64340;
+}
+
+.lmy_submit {
+  margin-top: 18px;
+}
+
+.lmy_form-error {
+  min-height: 20px;
+  margin-top: 14px;
+  text-align: center;
+  font-size: 13px;
+  color: #e64340;
+}
+
+/* ---------- 协议提示弹窗 ---------- */
+.lmy_popup-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background-color: rgba(0, 0, 0, 0.45);
+  animation: lmy-fade-in 0.2s ease both;
+}
+
+.lmy_popup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 10px 24px calc(24px + env(safe-area-inset-bottom));
+  background-color: #fff;
+  border-radius: 16px 16px 0 0;
+  animation: lmy-sheet-up 0.28s cubic-bezier(0.22, 0.8, 0.36, 1) both;
+}
+
+.lmy_popup-handle {
+  width: 38px;
+  height: 4px;
+  margin: 0 auto 16px;
+  border-radius: 2px;
+  background-color: #e2e2e2;
+}
+
+.lmy_popup-title {
+  text-align: center;
+  font-size: 17px;
+  font-weight: 600;
+  color: #222;
+}
+
+.lmy_popup-desc {
+  margin: 14px 0 22px;
+  text-align: center;
+  font-size: 13px;
+  color: #7d7d7d;
+  line-height: 1.6;
+}
+
+.lmy_popup-link {
+  color: #4a90e2;
+}
+
+@keyframes lmy-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lmy-sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lmy_popup-mask,
+  .lmy_popup,
+  .lmy_form-view {
+    animation: none;
+  }
+
+  .lmy_btn {
+    transition: none;
+  }
+}
