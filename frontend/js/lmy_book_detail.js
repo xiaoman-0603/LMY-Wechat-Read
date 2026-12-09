@@ -27,22 +27,39 @@
     document.title = lmy_book.lmy_title + ' · 图书详情 | 刘美怡';
     lmy_el('lmy-bd-title').textContent = lmy_book.lmy_title;
 
-    // 国籍为「中」或没有译者时只写作者
-    var lmy_author_text = lmy_book.lmy_author;
-    if (lmy_book.lmy_country && lmy_book.lmy_country !== '中') {
-      lmy_author_text = '[' + lmy_book.lmy_country + ']' + lmy_author_text;
+    // 国籍与「译」为灰色，作者、译者为蓝色；国籍为「中」或没有译者时只写作者
+    var lmy_author_html = '';
+    var lmy_is_chinese = lmy_book.lmy_country === '中';
+    if (lmy_book.lmy_country && !lmy_is_chinese) {
+      lmy_author_html +=
+        '<span class="lmy_bd-author-muted">[' + lmy_escape(lmy_book.lmy_country) + ']</span>';
     }
-    if (lmy_book.lmy_country !== '中' && lmy_book.lmy_translator) {
-      lmy_author_text += ' / ' + lmy_book.lmy_translator + ' 译';
+    lmy_author_html +=
+      '<span class="lmy_bd-author-name">' + lmy_escape(lmy_book.lmy_author) + '</span>';
+    if (!lmy_is_chinese && lmy_book.lmy_translator) {
+      lmy_author_html += '<span class="lmy_bd-author-muted"> / </span>';
+      lmy_author_html +=
+        '<span class="lmy_bd-author-name">' + lmy_escape(lmy_book.lmy_translator) + '</span>';
+      lmy_author_html += '<span class="lmy_bd-author-muted"> 译</span>';
     }
-    lmy_el('lmy-bd-author').textContent = lmy_author_text;
+    lmy_el('lmy-bd-author').innerHTML = lmy_author_html;
 
     var lmy_cover = lmy_el('lmy-bd-cover');
     lmy_cover.src = window.lmyApi.lmy_image_url(lmy_book.lmy_cover);
     lmy_cover.alt = lmy_book.lmy_title;
 
     lmy_el('lmy-bd-intro').textContent = lmy_book.lmy_intro || '暂无简介';
-    lmy_el('lmy-bd-words').textContent = Number(lmy_book.lmy_word_count).toFixed(1) + '万字';
+    lmy_el('lmy-bd-words').innerHTML =
+      '<span class="lmy_bd-stat-num">' + Number(lmy_book.lmy_word_count).toFixed(1) +
+      '</span><span class="lmy_bd-stat-unit">万字</span>';
+
+    var lmy_read_count = Number(lmy_book.lmy_read_count) || 0;
+    var lmy_read_num = lmy_read_count >= 10000
+      ? (lmy_read_count / 10000).toFixed(1)
+      : String(lmy_read_count);
+    lmy_el('lmy-bd-readers').innerHTML =
+      '<span class="lmy_bd-stat-num">' + lmy_read_num +
+      '</span><span class="lmy_bd-stat-unit">' + (lmy_read_count >= 10000 ? '万人' : '人') + '</span>';
 
     var lmy_reader_url = 'reader.html?lmy_id=' + lmy_book_id;
     lmy_el('lmy-bd-cover-link').href = lmy_reader_url;
@@ -189,7 +206,49 @@
     };
   }
 
-  // ===== 我的阅读进度 =====
+  // ===== 书架状态与我的阅读进度 =====
+  var lmy_in_shelf = false;
+
+  function lmy_set_shelf_state(lmy_state) {
+    lmy_in_shelf = lmy_state;
+    var lmy_bottom = lmy_el('lmy-bd-bottom');
+    if (lmy_state) {
+      lmy_bottom.classList.add('lmy_bd-in-shelf');
+    } else {
+      lmy_bottom.classList.remove('lmy_bd-in-shelf');
+    }
+  }
+
+  function lmy_toggle_shelf() {
+    if (!window.lmyApi.lmy_get_token()) {
+      window.location.href = 'login.html';
+      return;
+    }
+
+    var lmy_target = !lmy_in_shelf;
+    var lmy_btn_add = lmy_el('lmy-bd-shelf-add');
+    var lmy_btn_icon = lmy_el('lmy-bd-shelf-icon');
+    lmy_btn_add.disabled = true;
+    lmy_btn_icon.disabled = true;
+
+    var lmy_options = lmy_target
+      ? { lmy_auth: true, lmy_method: 'POST', lmy_body: { lmy_book_id: lmy_book_id } }
+      : { lmy_auth: true, lmy_method: 'DELETE' };
+
+    window.lmyApi
+      .lmy_request(lmy_target ? '/api/shelf' : '/api/shelf/' + lmy_book_id, lmy_options)
+      .then(function (lmy_result) {
+        lmy_btn_add.disabled = false;
+        lmy_btn_icon.disabled = false;
+
+        if (lmy_result.code !== 0) {
+          console.error('[书架操作失败]', lmy_result.msg);
+          return;
+        }
+        lmy_set_shelf_state(lmy_target);
+      });
+  }
+
   function lmy_load_progress() {
     if (!window.lmyApi.lmy_get_token()) {
       return;
@@ -208,11 +267,18 @@
         return;
       }
 
+      lmy_set_shelf_state(true);
+
       var lmy_progress = Math.max(0, Math.min(100, Number(lmy_item.lmy_progress)));
-      lmy_el('lmy-bd-progress').textContent = lmy_progress.toFixed(0) + '%';
+      lmy_el('lmy-bd-progress').innerHTML =
+        '<span class="lmy_bd-stat-num">' + lmy_progress.toFixed(0) +
+        '</span><span class="lmy_bd-stat-unit">%</span>';
       lmy_el('lmy-bd-progress-sub').textContent = '已读到';
     });
   }
+
+  lmy_el('lmy-bd-shelf-add').addEventListener('click', lmy_toggle_shelf);
+  lmy_el('lmy-bd-shelf-icon').addEventListener('click', lmy_toggle_shelf);
 
   lmy_el('lmy-bd-back').addEventListener('click', function () {
     if (window.history.length > 1) {
@@ -223,6 +289,10 @@
   });
 
   document.addEventListener('DOMContentLoaded', function () {
+    window.setTimeout(function () {
+      lmy_el('lmy-bd-bottom').classList.remove('lmy_bd-no-anim');
+    }, 500);
+
     if (!lmy_book_id) {
       lmy_show_error('缺少书籍参数，请从发现页进入');
       return;

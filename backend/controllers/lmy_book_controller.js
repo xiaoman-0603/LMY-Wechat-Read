@@ -39,7 +39,7 @@ const lmy_book_list = async (lmy_req, lmy_res) => {
 const lmy_book_detail = async (lmy_req, lmy_res) => {
   try {
     const [lmy_rows] = await lmy_pool.query(
-      'SELECT lmy_id, lmy_title, lmy_author, lmy_country, lmy_translator, lmy_cover, lmy_category, lmy_rating, lmy_word_count, lmy_intro FROM lmy_book WHERE lmy_id = ? LIMIT 1',
+      'SELECT lmy_id, lmy_title, lmy_author, lmy_country, lmy_translator, lmy_cover, lmy_category, lmy_rating, lmy_word_count, lmy_read_count, lmy_intro FROM lmy_book WHERE lmy_id = ? LIMIT 1',
       [lmy_req.params.lmy_id]
     );
 

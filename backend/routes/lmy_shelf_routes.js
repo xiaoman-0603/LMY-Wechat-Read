@@ -9,5 +9,7 @@ const lmy_auth = require('../middleware/lmy_auth_middleware');
 const lmy_router = express.Router();
 
 lmy_router.get('/', lmy_auth, lmy_shelf_controller.lmy_shelf_list);
+lmy_router.post('/', lmy_auth, lmy_shelf_controller.lmy_shelf_add);
+lmy_router.delete('/:lmy_book_id', lmy_auth, lmy_shelf_controller.lmy_shelf_remove);
 
 module.exports = lmy_router;
