@@ -1028,3 +1028,37 @@ lmy_category=文学     // 按分类筛选
 - 未登录（HTTP 401）：`{ "code": 401, "msg": "未登录或登录已过期", "data": null }`
 - 修改时间：2026-12-09 14:53
 
+---
+
+## POST /api/ai/chat
+
+- 接口路径：`/api/ai/chat`
+- HTTP 方法：`POST`
+- 请求参数：Body（`application/json`）：
+
+```json
+{
+  "lmy_messages": [
+    { "role": "system", "content": "你是微信读书的 AI 问书助手……" },
+    { "role": "user", "content": "月修寺为何成为清显人生转折点?" }
+  ]
+}
+```
+
+- 说明：由后端读取 `backend/.env` 中的 `SILICONFLOW_API_KEY`，调用硅基流动 `Qwen/Qwen2.5-7B-Instruct`，并以 SSE（`text/event-stream`）流式返回。前端不接触 API Key；最多透传 10 条消息，每条内容最长 2000 字。客户端提前断开时同步中止上游请求。
+- 响应格式：`text/event-stream`，每行为 `data: {...}`，与 OpenAI 兼容，最后以 `data: [DONE]` 结束：
+
+```text
+data: {"choices":[{"delta":{"content":"月修寺"}}]}
+data: {"choices":[{"delta":{"content":"是清显人生"}}]}
+data: [DONE]
+```
+
+- 失败响应（HTTP 400 / 500 / 502，`application/json`）：
+
+```json
+{ "code": 1, "msg": "请求参数 lmy_messages 不合法", "data": null }
+```
+
+- 修改时间：2026-12-09 17:02
+

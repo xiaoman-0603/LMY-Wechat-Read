@@ -937,6 +937,14 @@ body {
     fill: #333;
 }
 
+.lmy_header-icon-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+    text-decoration: none;
+}
+
 .lmy_user-info {
     display: flex;
     align-items: center;
@@ -2203,4 +2211,169 @@ body {
     letter-spacing: 0.18em;
     text-align: center;
     text-decoration: none;
+}
+
+/* ===== 设置页 ===== */
+body.lmy_setting-body {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-color: #f4f5f7;
+    font-family: "Source Han Sans SC", "Source Han Sans CN", "思源黑体", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+.lmy_setting-page {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background-color: #f4f5f7;
+    color: #1a1a1a;
+    font-family: "Source Han Sans SC", "Source Han Sans CN", "思源黑体", "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+/* 设置页内所有可交互控件统一使用思源黑体 */
+.lmy_setting-page button,
+.lmy_setting-page input,
+.lmy_setting-page a,
+.lmy_setting-page span {
+    font-family: inherit;
+}
+
+.lmy_setting-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: env(safe-area-inset-top) 12px 0;
+    background-color: #f4f5f7;
+}
+
+.lmy_setting-back {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    color: #333;
+    text-decoration: none;
+}
+
+.lmy_setting-back svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lmy_setting-title {
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.lmy_setting-topbar-space {
+    width: 32px;
+}
+
+.lmy_setting-content {
+    padding: 2px 12px calc(28px + env(safe-area-inset-bottom));
+}
+
+.lmy_setting-card {
+    margin-bottom: 12px;
+    overflow: hidden;
+    border-radius: 16px;
+    corner-shape: squircle;
+    background-color: #ffffff;
+}
+
+.lmy_setting-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 53px;
+    padding: 0 16px;
+    border: none;
+    background: transparent;
+    color: #1a1a1a;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.lmy_setting-label {
+    flex: 1;
+}
+
+.lmy_setting-value {
+    flex: 0 0 auto;
+    color: #9a9a9a;
+    font-size: 12px;
+}
+
+.lmy_setting-arrow {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: #c6c6c8;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lmy_setting-switch {
+    position: relative;
+    flex: 0 0 auto;
+    width: 55px;
+    height: 28px;
+    border-radius: 14px;
+    background-color: #e4e5e7;
+    transition: background-color 0.25s ease;
+}
+
+.lmy_setting-switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    transition: transform 0.25s ease;
+}
+
+.lmy_setting-on .lmy_setting-switch {
+    background-color: #1a8cf8;
+}
+
+.lmy_setting-on .lmy_setting-switch::after {
+    transform: translateX(27px);
+}
+
+.lmy_setting-logout {
+    width: 100%;
+    height: 53px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 16px;
+    corner-shape: squircle;
+    background-color: #ffffff;
+    color: #e5484d;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
 }

@@ -280,6 +280,14 @@
   lmy_el('lmy-bd-shelf-add').addEventListener('click', lmy_toggle_shelf);
   lmy_el('lmy-bd-shelf-icon').addEventListener('click', lmy_toggle_shelf);
 
+  // 第一个按钮：进入 AI 问书页
+  lmy_el('lmy-bd-ai').addEventListener('click', function () {
+    if (!lmy_book_id) {
+      return;
+    }
+    window.location.href = 'ai.html?lmy_id=' + lmy_book_id;
+  });
+
   lmy_el('lmy-bd-back').addEventListener('click', function () {
     if (window.history.length > 1) {
       window.history.back();

@@ -12,6 +12,7 @@ const lmy_post_routes = require('./lmy_post_routes');
 const lmy_quote_routes = require('./lmy_quote_routes');
 const lmy_reading_routes = require('./lmy_reading_routes');
 const lmy_admin_routes = require('./lmy_admin_routes');
+const lmy_ai_routes = require('./lmy_ai_routes');
 
 const lmy_router = express.Router();
 
@@ -41,5 +42,8 @@ lmy_router.use('/reading', lmy_reading_routes);
 
 // 后台管理（需登录且为管理员）
 lmy_router.use('/admin', lmy_admin_routes);
+
+// AI 问书（服务端代理调用硅基流动大模型）
+lmy_router.use('/ai', lmy_ai_routes);
 
 module.exports = lmy_router;
