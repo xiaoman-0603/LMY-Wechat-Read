@@ -1,0 +1,665 @@
+/*
+ * 姓名：刘美怡 | 学号：24002120211 |
+ * 时间：2026-12-06 | 大模型：DeepSeek-V4.1-Flash
+ * 说明：沉浸式阅读页样式，正文按页横向翻动，默认隐藏工具栏
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+    height: 100%;
+}
+
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    overflow: hidden;
+}
+
+.lmy_reader-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #f4f5f7;
+}
+
+/* ===== 正文分页容器：横向翻页 ===== */
+.lmy_reader-scroll {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.lmy_reader-scroll::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
+}
+
+/* 单页纸面盒子 */
+.lmy_reader-sheet {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    padding-top: 32px;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+
+/* 正文与页码的共同容器 */
+.lmy_reader-sheet-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--lmy-reader-margin, 32px) 54px;
+}
+
+/* 正文盒子：固定高度，超出部分由脚本分到下一页 */
+.lmy_reader-sheet-text {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.lmy_reader-chapter {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: 13px;
+    color: #9a9a94;
+    letter-spacing: 1px;
+    margin-bottom: 26px;
+}
+
+.lmy_reader-sheet-text p {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: var(--lmy-reader-font-size, 17px);
+    line-height: var(--lmy-reader-line-height, 1.95);
+    color: #1a1a1a;
+    font-weight: 500;
+    text-align: justify;
+    text-indent: 2em;
+    margin-bottom: 10px;
+}
+
+.lmy_reader-sheet-text p.lmy_reader-cont {
+    text-indent: 0;
+}
+
+.lmy_reader-page.lmy_reader-no-indent .lmy_reader-sheet-text p {
+    text-indent: 0;
+}
+
+/* 其他书友画线的句子：灰色虚线 */
+.lmy_reader-mark {
+    border-bottom: 1px dashed #9a9a94;
+    cursor: pointer;
+}
+
+/* 页码盒子 */
+.lmy_reader-sheet-num {
+    position: absolute;
+    right: var(--lmy-reader-margin, 32px);
+    bottom: 14px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12px;
+    color: #9c9c96;
+}
+
+/* ===== 顶部工具栏 ===== */
+.lmy_reader-topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 54px;
+    padding: env(safe-area-inset-top) 10px 0;
+    background-color: rgba(236, 238, 241, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateY(-110%);
+    transition: transform 260ms ease;
+}
+
+.lmy_reader-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+}
+
+/* ===== 底部工具栏 ===== */
+.lmy_reader-bottombar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 56px;
+    padding-bottom: env(safe-area-inset-bottom);
+    background-color: rgba(236, 238, 241, 0.94);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transform: translateY(110%);
+    transition: transform 260ms ease;
+}
+
+/* 工具栏显示状态 */
+.lmy_reader-page.lmy_reader-tools-open .lmy_reader-topbar,
+.lmy_reader-page.lmy_reader-tools-open .lmy_reader-bottombar {
+    transform: translateY(0);
+}
+
+/* ===== 按钮与图标 ===== */
+.lmy_reader-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #5f5f5a;
+    cursor: pointer;
+}
+
+.lmy_reader-line {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lmy_reader-glyph {
+    width: 21px;
+    height: 21px;
+    fill: currentColor;
+    overflow: hidden;
+}
+
+.lmy_reader-dots {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+}
+
+.lmy_reader-font {
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: 21px;
+    line-height: 1;
+}
+
+/* ===== AI 问书浮标 ===== */
+.lmy_reader-ai {
+    position: fixed;
+    right: 14px;
+    bottom: 76px;
+    z-index: 19;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 8px 7px 14px;
+    border-radius: 22px;
+    background-color: rgba(30, 30, 30, 0.78);
+    color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 13px;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.lmy_reader-page.lmy_reader-tools-open .lmy_reader-ai {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.lmy_reader-ai-listen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: #fff;
+    color: #222;
+    font-size: 11px;
+}
+
+/* ===== 阅读设置面板 ===== */
+.lmy_reader-settings {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 56px;
+    z-index: 18;
+    padding: 10px 14px calc(12px + env(safe-area-inset-bottom));
+    background-color: rgba(236, 238, 241, 0.96);
+    transform: translateY(calc(100% + 80px));
+    transition: transform 260ms ease;
+}
+
+.lmy_reader-settings.lmy_reader-settings-open {
+    transform: translateY(0);
+}
+
+.lmy_set-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.lmy_set-row:last-child {
+    margin-bottom: 0;
+}
+
+.lmy_set-row--fontsize {
+    justify-content: space-between;
+    height: 40px;
+    padding: 0 16px;
+    background-color: #e8eaed;
+    border-radius: 20px;
+}
+
+.lmy_set-a {
+    border: none;
+    background: transparent;
+    color: #333;
+    font-family: "Noto Serif SC", "Songti SC", SimSun, serif;
+    cursor: pointer;
+}
+
+.lmy_set-a--small {
+    font-size: 14px;
+}
+
+.lmy_set-a--large {
+    font-size: 20px;
+}
+
+.lmy_set-value {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+    font-size: 15px;
+    color: #222;
+}
+
+.lmy_set-row--segments {
+    display: flex;
+    gap: 10px;
+}
+
+.lmy_set-segment {
+    display: flex;
+    flex: 1;
+    padding: 3px;
+    background-color: #e8eaed;
+    border-radius: 20px;
+}
+
+.lmy_set-segment button {
+    flex: 1;
+    padding: 7px 0;
+    border: none;
+    border-radius: 18px;
+    background: transparent;
+    color: #555;
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    cursor: pointer;
+}
+
+.lmy_set-segment button.lmy_active {
+    background-color: #fff;
+    color: #111;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.lmy_set-row--pills {
+    display: flex;
+    gap: 10px;
+}
+
+.lmy_set-pill {
+    flex: 1;
+    padding: 10px 0;
+    border: none;
+    border-radius: 20px;
+    background-color: #fff;
+    color: #333;
+    font-size: 13px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    cursor: pointer;
+}
+
+.lmy_set-pill.lmy_active {
+    color: #2a7fff;
+}
+
+/* ===== 段评面板 ===== */
+.lmy_quote-mask {
+    position: fixed;
+    inset: 0;
+    z-index: 30;
+    background-color: rgba(0, 0, 0, 0.46);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 250ms ease;
+    backdrop-filter: blur(22px) saturate(100%);
+    -webkit-backdrop-filter: blur(22px) saturate(100%);
+}
+
+.lmy_quote-mask.lmy_quote-mask--show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.lmy_quote-panel {
+    position: fixed;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 31;
+    height: 100%;
+    height: 100dvh;
+    max-height: none;
+    overflow-y: auto;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 22px calc(70px + env(safe-area-inset-bottom, 0px));
+    background-color: rgba(120, 122, 128, 0.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 0;
+    color: #eee;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+    backdrop-filter: blur(40px) saturate(115%);
+    -webkit-backdrop-filter: blur(40px) saturate(115%);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+    transform: translateY(100%);
+    transition: transform 300ms ease;
+}
+
+.lmy_quote-panel.lmy_quote-panel--open {
+    transform: translateY(0);
+}
+
+.lmy_quote-handle {
+    width: 38px;
+    height: 4px;
+    margin: 43px auto 12px;
+    border-radius: 2px;
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.lmy_quote-card {
+    position: relative;
+    padding: 14px 18px 10px;
+    background-color: rgba(16, 12, 12, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    corner-shape: squircle;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.lmy_quote-mark {
+    height: 24px;
+    color: #8e8e90;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 34px;
+    line-height: 1;
+}
+
+.lmy_quote-text {
+    padding-right: 24px;
+    font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", SimSun, serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #f3f3f3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    letter-spacing: 0.03em;
+    font-weight: 300;
+}
+
+.lmy_quote-panel.lmy_quote-panel--expanded .lmy_quote-text {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    padding-right: 0;
+}
+
+.lmy_quote-toggle {
+    position: absolute;
+    right: 12px;
+    top: 54px;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #b5b5b7;
+    cursor: pointer;
+    transition: transform 200ms ease;
+}
+
+.lmy_quote-toggle[hidden] {
+    display: none;
+}
+
+.lmy_quote-panel.lmy_quote-panel--expanded .lmy_quote-toggle {
+    display: none;
+}
+
+.lmy_quote-toggle svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lmy_quote-count {
+    margin-top: 7px;
+    font-family: "Noto Sans SC", "Source Han Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    font-size: 11px;
+    color: #bababa;
+}
+
+.lmy_quote-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.lmy_quote-action {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: #d0d0d0;
+    font-size: 10px;
+    cursor: pointer;
+}
+
+.lmy_quote-action svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.lmy_quote-comments {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.lmy_quote-comment {
+    padding: 14px 18px;
+    background-color: rgba(16, 12, 12, 0.58);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 25px;
+    corner-shape: squircle;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.lmy_quote-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.lmy_quote-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    color: #fff;
+    font-size: 12px;
+    object-fit: cover;
+}
+
+img.lmy_quote-avatar {
+    display: block;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.lmy_quote-loading {
+    padding: 18px 0;
+    color: #a8a8aa;
+    font-size: 13px;
+    text-align: center;
+}
+
+.lmy_quote-name {
+    font-size: 12px;
+    color: #cfcfcf;
+}
+
+.lmy_quote-comment-text {
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.6;
+    color: #f1f1f1;
+}
+
+.lmy_quote-comment-foot {
+    display: flex;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #a0a0a0;
+    font-size: 12px;
+}
+
+.lmy_quote-comment-foot button {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.lmy_quote-comment-foot svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linejoin: round;
+    vertical-align: -3px;
+}
+
+.lmy_quote-comment-foot .lmy_quote-like-icon {
+    fill: currentColor;
+    stroke: none;
+}
+
+.lmy_quote-close {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    z-index: 32;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background-color: #1f1f21;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%) translateY(16px);
+    transition: opacity 220ms ease, transform 220ms ease;
+    cursor: pointer;
+}
+
+.lmy_quote-close.lmy_quote-close--show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+}
