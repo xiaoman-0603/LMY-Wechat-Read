@@ -266,3 +266,114 @@ INSERT INTO `lmy_book` (`lmy_title`, `lmy_author`, `lmy_cover`, `lmy_category`, 
 ('树犹如此', '白先勇', 'book11.jpg', '散文', 9.2, 10.2, '在回忆与告别中，写下至深的人间情义。');
 ```
 
+## 2026-12-06 22:00 段评评论表 lmy_quote_comment
+
+### 1. 建表语句
+
+```sql
+CREATE TABLE IF NOT EXISTS `lmy_quote_comment` (
+  `lmy_id` int NOT NULL AUTO_INCREMENT COMMENT '段评ID',
+  `lmy_quote_key` varchar(32) NOT NULL COMMENT '划线句标识（对应阅读页划线句）',
+  `lmy_user_id` int NOT NULL COMMENT '评论用户ID（关联 lmy_user）',
+  `lmy_content` varchar(500) NOT NULL COMMENT '段评内容',
+  `lmy_like_count` int NOT NULL DEFAULT '0' COMMENT '点赞数',
+  `lmy_created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发表时间',
+  PRIMARY KEY (`lmy_id`),
+  KEY `lmy_idx_quote_key` (`lmy_quote_key`),
+  KEY `lmy_idx_user_id` (`lmy_user_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci COMMENT='段评评论表';
+```
+
+### 2. 测试数据（8 条，评论用户均来自 lmy_user）
+
+```sql
+INSERT INTO `lmy_quote_comment` (`lmy_quote_key`, `lmy_user_id`, `lmy_content`, `lmy_like_count`, `lmy_created_at`) VALUES
+('butterfly', 1, '在接近幸福的时候最幸福，从得到幸福的那一刻起就开始患得患失', 8, '2026-12-06 22:05:30'),
+('butterfly', 2, '若能避开猛烈的狂喜 自然也不会有悲痛的来袭', 0, '2026-12-06 22:05:30'),
+('butterfly', 3, '十五岁就懂得害怕失去，清显的敏感写得太准了', 3, '2026-12-06 22:05:30'),
+('butterfly', 4, '得到月亮以后，反而更怕没有月亮的夜晚。', 1, '2026-12-06 22:05:30'),
+('butterfly', 5, '这一页把少年的心事写透了。', 2, '2026-12-06 22:05:30'),
+('basin', 1, '水盆像一枚小小的宇宙，内外缘就是两个世界的边界。', 5, '2026-12-06 22:05:30'),
+('basin', 6, '边界感写得真好，读到这里停了好久。', 2, '2026-12-06 22:05:30'),
+('basin', 7, '每次读到这里都会放慢速度。', 1, '2026-12-06 22:05:30');
+```
+
+## 2026-12-07 19:45 图书详情：书评表与热门划线表
+
+### 1. 书评表
+
+```sql
+CREATE TABLE IF NOT EXISTS `lmy_book_review` (
+  `lmy_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '书评ID',
+  `lmy_book_id` int unsigned NOT NULL COMMENT '书籍ID',
+  `lmy_user_id` int unsigned NOT NULL COMMENT '用户ID',
+  `lmy_content` varchar(500) NOT NULL COMMENT '书评内容',
+  `lmy_like_count` int unsigned NOT NULL DEFAULT '0' COMMENT '点赞数',
+  `lmy_comment_count` int unsigned NOT NULL DEFAULT '0' COMMENT '评论数',
+  `lmy_recommend` tinyint NOT NULL DEFAULT '1' COMMENT '是否推荐：1 推荐，0 不推荐',
+  `lmy_created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '发表时间',
+  PRIMARY KEY (`lmy_id`),
+  KEY `lmy_idx_book` (`lmy_book_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='书籍书评表';
+```
+
+### 2. 热门划线表
+
+```sql
+CREATE TABLE IF NOT EXISTS `lmy_quote` (
+  `lmy_id` int unsigned NOT NULL AUTO_INCREMENT COMMENT '热门划线ID',
+  `lmy_book_id` int unsigned NOT NULL COMMENT '书籍ID',
+  `lmy_key` varchar(32) NOT NULL COMMENT '划线句标识',
+  `lmy_text` varchar(500) NOT NULL COMMENT '划线句内容',
+  `lmy_people` int unsigned NOT NULL DEFAULT '0' COMMENT '划线人数',
+  `lmy_created_at` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+  PRIMARY KEY (`lmy_id`),
+  UNIQUE KEY `lmy_uk_book_key` (`lmy_book_id`, `lmy_key`),
+  KEY `lmy_idx_book` (`lmy_book_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci COMMENT='书籍热门划线表';
+```
+
+### 3. 书评测试数据（《春雪》5 条，评论人均来自 lmy_user）
+
+```sql
+INSERT INTO `lmy_book_review` (`lmy_book_id`, `lmy_user_id`, `lmy_content`, `lmy_like_count`, `lmy_comment_count`, `lmy_recommend`, `lmy_created_at`) VALUES
+(5, 4, '读的时候本人无疑是痛苦的，充满了华族礼节、日本宫廷婚姻、寺院和佛教轮回、哲学思辨…甚至一度怀疑我对三岛的迷恋是不是一种盲目和片面，读完了却只想再读一遍。', 9, 2, 1, '2026-12-05 21:10:00'),
+(5, 2, '三岛开始构思一部以梦和轮回转世为基调的四卷本超长篇小说。为了取材，他多次遍踏古刹林立的古都——京都和奈良，历访寺庙和尼庵。有一回，他甚至在冬日里静坐于寺院的檐下。', 14, 1, 1, '2026-12-04 20:35:00'),
+(5, 5, '人在青年之际，由于不够成熟理智，会用轻率的态度对待很重要的事情，至此酿成的苦果，要用一生去承担了。若聪子愿意给清显留一句话，我想它是「如果那天你没有来」。', 31, 0, 1, '2026-12-02 22:41:00'),
+(5, 7, '清显的敏感与骄傲像一层薄冰，松枝家的规矩压在上面，轻轻一碰就碎了。读到这里，忽然理解了他所有的迟疑。', 6, 0, 1, '2026-11-30 19:22:00'),
+(5, 3, '把《春雪》读完的那天，正好下了今年的第一场雪。有些书就是要在对的季节遇见，合上书时窗外的雪也停了。', 21, 3, 1, '2026-11-28 22:05:00');
+```
+
+### 4. 热门划线测试数据（《春雪》6 条，与阅读页划线句一致）
+
+```sql
+INSERT INTO `lmy_quote` (`lmy_book_id`, `lmy_key`, `lmy_text`, `lmy_people`, `lmy_created_at`) VALUES
+(5, 'quiet', '没有人出声，满院子的虫鸣显得格外聒耳。', 420, '2026-12-06 22:00:00'),
+(5, 'autumn', '长久的等待，不一会儿，凝结在水里的模糊的黑暗破裂了，小巧而明丽的满月出现于水盆的正中。', 156, '2026-12-06 22:00:00'),
+(5, 'robe', '他身穿印着家徽的礼服，站在父母之间。', 98, '2026-12-06 22:00:00'),
+(5, 'butterfly', '但是，这面灵魂的捕网网眼粗大，一度捕到的蝴蝶，会不会又立即飞走呢？十五岁的他，却及早地害怕丧失。一旦得到又害怕丧失，这种心情成为这位少年性格的特征。', 80, '2026-12-06 22:00:00'),
+(5, 'world', '既然获得月亮，今后如果住在没有月亮的世界，那是多么令人恐怖的事情。', 63, '2026-12-06 22:00:00'),
+(5, 'basin', '这只明净的桧木板箍成的水盆边缘，既是这个世界的终结，又是另一世界入口的起点。', 32, '2026-12-06 22:00:00');
+```
+
+## 2026-12-09 13:30 书籍表增加作者国籍与译者
+
+```sql
+ALTER TABLE `lmy_book`
+  ADD COLUMN `lmy_country` varchar(10) DEFAULT NULL COMMENT '作者国籍：中/日/美/法/英/德/韩等' AFTER `lmy_author`,
+  ADD COLUMN `lmy_translator` varchar(50) DEFAULT NULL COMMENT '译者，无译者留空' AFTER `lmy_country`;
+
+UPDATE `lmy_book` SET `lmy_country` = '美', `lmy_translator` = '陈澄和' WHERE `lmy_title` = '献给阿尔吉侬的花束';
+UPDATE `lmy_book` SET `lmy_country` = '法', `lmy_translator` = '李玉民' WHERE `lmy_title` = '蛇结';
+UPDATE `lmy_book` SET `lmy_country` = '中', `lmy_translator` = NULL WHERE `lmy_title` = '余光中散文';
+UPDATE `lmy_book` SET `lmy_country` = '法', `lmy_translator` = '桂裕芳' WHERE `lmy_title` = '窄门';
+UPDATE `lmy_book` SET `lmy_country` = '日', `lmy_translator` = '陈德文' WHERE `lmy_title` = '春雪';
+UPDATE `lmy_book` SET `lmy_country` = '德', `lmy_translator` = '易海舟' WHERE `lmy_title` = '克林索尔的最后夏天';
+UPDATE `lmy_book` SET `lmy_country` = '英', `lmy_translator` = '杨苡' WHERE `lmy_title` = '呼啸山庄';
+UPDATE `lmy_book` SET `lmy_country` = '韩', `lmy_translator` = '薛舟' WHERE `lmy_title` = '你的夏天还好吗？';
+UPDATE `lmy_book` SET `lmy_country` = '法', `lmy_translator` = '郭宏安' WHERE `lmy_title` = '我身上有个不可战胜的夏天';
+UPDATE `lmy_book` SET `lmy_country` = '中', `lmy_translator` = NULL WHERE `lmy_title` = '倾城之恋';
+UPDATE `lmy_book` SET `lmy_country` = '日', `lmy_translator` = '陈德文' WHERE `lmy_title` = '假面的告白';
+UPDATE `lmy_book` SET `lmy_country` = '中', `lmy_translator` = NULL WHERE `lmy_title` = '树犹如此';
+```
+

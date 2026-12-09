@@ -793,3 +793,141 @@ lmy_category=文学     // 按分类筛选
 - 响应格式：`lmy_list` 每项新增 `lmy_shelf_count` 字段，表示该用户书架中的藏书数量，供后台「书架管理」用户列表展示
 - 示例字段：`"lmy_shelf_count": 2`
 - 修改时间：2026-12-06 20:21
+
+---
+
+## GET /api/quotes/:lmy_key/comments
+
+- 接口路径：`/api/quotes/:lmy_key/comments`
+- HTTP 方法：`GET`
+- 请求参数（路径参数）：`lmy_key` 为划线句标识，可选值 `basin`（水盆）、`butterfly`（蝴蝶）
+- 示例：`/api/quotes/butterfly/comments`
+- 响应格式（成功）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "lmy_total": 5,
+    "lmy_list": [
+      {
+        "lmy_id": 1,
+        "lmy_quote_key": "butterfly",
+        "lmy_content": "在接近幸福的时候最幸福，从得到幸福的那一刻起就开始患得患失",
+        "lmy_like_count": 8,
+        "lmy_created_at": "2026-12-06T14:05:30.000Z",
+        "lmy_user_id": 1,
+        "lmy_nickname": "你說淚水是連接我們的河",
+        "lmy_avatar": "头像.jpg"
+      }
+    ]
+  }
+}
+```
+
+- 响应格式（参数非法）：
+
+```json
+{ "code": 1, "msg": "划线句标识不正确", "data": null }
+```
+
+- 说明：评论用户通过 `JOIN lmy_user` 取得真实昵称与头像，按发表时间倒序返回
+- 修改时间：2026-12-06 22:00
+
+---
+
+## GET /api/books/:lmy_id/reviews
+
+- 接口路径：`/api/books/:lmy_id/reviews`
+- HTTP 方法：`GET`
+- 请求参数（路径参数）：`lmy_id` 书籍 ID，示例 `/api/books/5/reviews`
+- 响应格式：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "lmy_total": 5,
+    "lmy_list": [
+      {
+        "lmy_id": 3,
+        "lmy_content": "人在青年之际，由于不够成熟理智……",
+        "lmy_like_count": 31,
+        "lmy_comment_count": 0,
+        "lmy_recommend": 1,
+        "lmy_created_at": "2026-12-02T14:41:00.000Z",
+        "lmy_user_id": 5,
+        "lmy_nickname": "小满",
+        "lmy_avatar": "4.jpg"
+      }
+    ]
+  }
+}
+```
+
+- 说明：按点赞数倒序返回，关联 `lmy_user` 输出真实昵称与头像
+- 修改时间：2026-12-07 19:45
+
+---
+
+## GET /api/books/:lmy_id/quotes
+
+- 接口路径：`/api/books/:lmy_id/quotes`
+- HTTP 方法：`GET`
+- 请求参数（路径参数）：`lmy_id` 书籍 ID，示例 `/api/books/5/quotes`
+- 响应格式：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "lmy_total": 6,
+    "lmy_list": [
+      {
+        "lmy_id": 1,
+        "lmy_key": "quiet",
+        "lmy_text": "没有人出声，满院子的虫鸣显得格外聒耳。",
+        "lmy_people": 420,
+        "lmy_created_at": "2026-12-06T14:00:00.000Z"
+      }
+    ]
+  }
+}
+```
+
+- 说明：按划线人数倒序返回；阅读页也通过该接口加载划线句并生成灰色虚线
+- 修改时间：2026-12-07 19:45
+
+---
+
+## GET /api/books/:lmy_id（2026-12-09 更新：返回国籍与译者）
+
+- 接口路径：`/api/books/:lmy_id`
+- HTTP 方法：`GET`
+- 请求参数（路径参数）：`lmy_id=5`
+- 响应格式（节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "lmy_id": 5,
+    "lmy_title": "春雪",
+    "lmy_author": "三岛由纪夫",
+    "lmy_country": "日",
+    "lmy_translator": "陈德文",
+    "lmy_cover": "book5.jpg",
+    "lmy_category": "文学",
+    "lmy_rating": "9.1",
+    "lmy_word_count": "26.4",
+    "lmy_intro": "丰饶之海的第一部，清冷而绚烂。"
+  }
+}
+```
+
+- 说明：`lmy_country` 为单字国籍；国籍为「中」或 `lmy_translator` 为空时，详情页只显示作者
+- 修改时间：2026-12-09 13:30
