@@ -17,7 +17,27 @@
     <header class="lmy_bd-header">
       <button class="lmy_bd-icon-btn" id="lmy-bd-back" type="button" aria-label="返回">‹</button>
       <div class="lmy_bd-header-spacer"></div>
-      <button class="lmy_bd-icon-btn" type="button" aria-label="更多">⋯</button>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="无限">
+        <img class="lmy_bd-header-img" src="images/1111.png" alt="">
+      </button>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="听书">
+        <img class="lmy_bd-header-img" src="images/8888.png" alt="">
+      </button>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="书友">
+        <svg class="lmy_bd-header-svg" aria-hidden="true">
+          <use xlink:href="#icon-a-505061188"></use>
+        </svg>
+      </button>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="分享">
+        <svg class="lmy_bd-header-line" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 4h7v7"></path>
+          <path d="M20 4l-9 9"></path>
+          <path d="M9 4H4v16h16v-5"></path>
+        </svg>
+      </button>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="更多">
+        <img class="lmy_bd-header-img" src="images/5555.png" alt="">
+      </button>
     </header>
 
     <main class="lmy_bd-scroll">
@@ -78,7 +98,8 @@
               </div>
             </div>
           </div>
-          <div class="lmy_bd-chips" id="lmy-bd-chips"></div>
+          <div class="lmy_bd-chip-row" id="lmy-bd-chips-fixed"></div>
+          <div class="lmy_bd-chip-row lmy_bd-chip-row--scroll" id="lmy-bd-chips-extra"></div>
         </section>
 
         <section class="lmy_bd-reviews" id="lmy-bd-reviews"></section>

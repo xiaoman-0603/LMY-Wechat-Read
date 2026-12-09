@@ -566,6 +566,15 @@
   var lmy_params = new URLSearchParams(window.location.search);
   var lmy_book_id = Number(lmy_params.get('lmy_id')) || 5;
 
+  // 右上角“更多”按钮：进入当前书籍的详情页
+  var lmy_more_el = document.getElementById('lmy-reader-more');
+  if (lmy_more_el) {
+    lmy_more_el.addEventListener('click', function (lmy_event) {
+      lmy_event.stopPropagation();
+      window.location.href = 'book_detail.html?lmy_id=' + lmy_book_id;
+    });
+  }
+
   lmy_apply_typography(false);
 
   // 试读页的划线句优先从数据库读取，失败时使用本地兜底数据

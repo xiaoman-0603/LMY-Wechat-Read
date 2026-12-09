@@ -86,22 +86,42 @@
     var lmy_mid_count = Math.round((lmy_total - lmy_rec_count) * 0.85);
     var lmy_bad_count = lmy_total - lmy_rec_count - lmy_mid_count;
 
-    var lmy_chips = [
+    var lmy_fixed_chips = [
       '全部(' + lmy_total + ')',
       '推荐(' + lmy_rec_count + ')',
       '一般(' + lmy_mid_count + ')',
-      '不行(' + lmy_bad_count + ')',
-      '细腻唯美(28)',
-      '悲剧人物(13)',
-      '心生哀愁(12)',
-      '悲剧故事(9)'
+      '不行(' + lmy_bad_count + ')'
     ];
 
-    lmy_el('lmy-bd-chips').innerHTML = lmy_chips
-      .map(function (lmy_text) {
-        return '<span class="lmy_bd-chip">' + lmy_escape(lmy_text) + '</span>';
-      })
-      .join('');
+    // 额外标签按书区分，样式统一；只有这一行可横向滑动
+    var lmy_extra_tag_map = {
+      1: ['科幻经典(31)', '人性思考(24)', '成长(18)', '悲剧结局(12)'],
+      2: ['家族纠葛(22)', '爱恨(17)', '心理描写(14)', '宗教(8)'],
+      3: ['乡愁(35)', '散文诗(27)', '回忆(16)', '文字之美(11)'],
+      4: ['克制之爱(26)', '信仰(19)', '悲剧(13)', '经典(9)'],
+      5: ['细腻唯美(28)', '悲剧人物(13)', '心生哀愁(12)', '悲剧故事(9)'],
+      6: ['夏日(21)', '孤独(18)', '色彩(15)', '自我救赎(10)'],
+      7: ['复仇(33)', '荒原(24)', '爱情(20)', '家族(14)'],
+      8: ['现实(19)', '女性(16)', '孤独(12)', '短篇(8)'],
+      9: ['夏天(23)', '哲思(18)', '苦难(13)', '希望(10)']
+    };
+    var lmy_extra_chips = lmy_extra_tag_map[lmy_book_id] || [
+      '文学经典(28)',
+      '人物命运(19)',
+      '情感共鸣(15)',
+      '值得一读(9)'
+    ];
+
+    function lmy_render_chips(lmy_id, lmy_list) {
+      lmy_el(lmy_id).innerHTML = lmy_list
+        .map(function (lmy_text) {
+          return '<span class="lmy_bd-chip">' + lmy_escape(lmy_text) + '</span>';
+        })
+        .join('');
+    }
+
+    lmy_render_chips('lmy-bd-chips-fixed', lmy_fixed_chips);
+    lmy_render_chips('lmy-bd-chips-extra', lmy_extra_chips);
   }
 
   // ===== 书评 =====

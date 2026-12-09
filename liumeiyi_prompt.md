@@ -129,3 +129,8 @@
 | 2026-12-09 17:02 | key肯定要写进后端啊。不写进 AGENTS.md、不提交到 Git（.env 必须在 .gitignore 里） | DeepSeek-V4.1-Flash |
 | 2026-12-09 17:20 | 帮我统一 README 文件 | DeepSeek-V4.1-Flash |
 | 2026-12-09 17:35 | 根据文档，看我还有什么要求不符合；先补READEM | DeepSeek-V4.1-Flash |
+| 2026-12-09 19:08 | detail页。右上方工具栏按照图片，依次替换为1111.png、8888.png、5555.png，第三个第四个从icon库里调用 | DeepSeek-V4.1-Flash |
+| 2026-12-09 19:15 | reader页上方工具栏右上角三个点，点击可以进入对应的detail页 | DeepSeek-V4.1-Flash |
+| 2026-12-09 19:16 | 把detail右数第二个的图标换成reader页的右数第二个 | DeepSeek-V4.1-Flash |
+| 2026-12-09 19:19 | detail页的推荐：全部、推荐、一般、不行是固定的，剩下的是额外标签，在同一行，放不下的左滑，只有这一行可以左滑，上面固定的不可以 | DeepSeek-V4.1-Flash |
+| 2026-12-09 19:21 | 为啥你把别的书的也改成春雪的额外标签了，改回去，只有样式一样，别的都有别的标签，把别的标签还给我 | DeepSeek-V4.1-Flash |

@@ -1695,6 +1695,31 @@ body {
     flex: 1;
 }
 
+/* 详情页右上角工具栏图标 */
+.lmy_bd-header-img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.lmy_bd-header-svg {
+    width: 23px;
+    height: 23px;
+    fill: #646464;
+}
+
+/* 详情页顶部线条图标（与阅读页分享图标一致） */
+.lmy_bd-header-line {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: #646464;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
 .lmy_bd-scroll {
     flex: 1;
     min-height: 0;
@@ -1910,11 +1935,32 @@ body {
     background-color: #9aa0a6;
 }
 
-.lmy_bd-chips {
+.lmy_bd-chip-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 8px;
     margin-top: 1px;
+}
+
+.lmy_bd-chip-row + .lmy_bd-chip-row {
+    margin-top: 8px;
+}
+
+/* 额外标签行：单行横向滑动，固定标签行不滑动 */
+.lmy_bd-chip-row--scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    touch-action: pan-x;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.lmy_bd-chip-row--scroll::-webkit-scrollbar {
+    display: none;
+}
+
+.lmy_bd-chip-row .lmy_bd-chip {
+    flex: 0 0 auto;
 }
 
 .lmy_bd-chip {
