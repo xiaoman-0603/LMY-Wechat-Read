@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <!--
   姓名：刘美怡 | 学号：24002120211 |
-  时间：2026-12-05 | 大模型：DeepSeek-V4.1-Flash
-  说明：图书详情页，数据由 /api/books/:id 提供
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：图书详情页，包含推荐值、书评与热门划线；封面与阅读按钮进入阅读页
 -->
 <html lang="zh-CN">
 <head>
@@ -12,52 +12,95 @@
   <script src="fonts/iconfont/iconfont.js"></script>
   <link rel="stylesheet" href="css/lmy_app.css">
 </head>
-<body>
-  <div class="lmy_app-container">
-    <div class="lmy_detail-header">
-      <a class="lmy_detail-back" href="discover.html" aria-label="返回">‹</a>
-      <h1 class="lmy_detail-header-title">图书详情</h1>
-      <span class="lmy_detail-header-space" aria-hidden="true"></span>
-    </div>
+<body class="lmy_bd-body">
+  <div class="lmy_bd-app">
+    <header class="lmy_bd-header">
+      <button class="lmy_bd-icon-btn" id="lmy-bd-back" type="button" aria-label="返回">‹</button>
+      <div class="lmy_bd-header-spacer"></div>
+      <button class="lmy_bd-icon-btn" type="button" aria-label="更多">⋯</button>
+    </header>
 
-    <div class="lmy_content-scroll">
-      <p class="lmy_detail-loading" id="lmy-detail-loading">加载中...</p>
+    <main class="lmy_bd-scroll">
+      <p class="lmy_bd-loading" id="lmy-bd-loading">加载中...</p>
 
-      <section class="lmy_detail-hero" id="lmy-detail-hero" hidden>
-        <div class="lmy_detail-cover-wrap">
-          <img class="lmy_detail-cover" id="lmy-detail-cover" alt="书籍封面">
-        </div>
-        <div class="lmy_detail-info">
-          <h2 class="lmy_detail-title" id="lmy-detail-title"></h2>
-          <p class="lmy_detail-author" id="lmy-detail-author"></p>
-          <div class="lmy_detail-tags" id="lmy-detail-tags"></div>
-          <p class="lmy_detail-rating">
-            <span id="lmy-detail-rating">0.0</span>
-            <span class="lmy_detail-rating-label">推荐值</span>
-          </p>
-        </div>
-      </section>
+      <div id="lmy-bd-content" hidden>
+        <section class="lmy_bd-hero">
+          <a class="lmy_bd-cover-link" id="lmy-bd-cover-link" href="reader.html" aria-label="开始阅读">
+            <img class="lmy_bd-cover" id="lmy-bd-cover" alt="书籍封面">
+          </a>
+          <div class="lmy_bd-info">
+            <h2 class="lmy_bd-title" id="lmy-bd-title"></h2>
+            <p class="lmy_bd-author" id="lmy-bd-author"></p>
+            <p class="lmy_bd-tagline" id="lmy-bd-tagline"></p>
+            <p class="lmy_bd-intro" id="lmy-bd-intro"></p>
+          </div>
+        </section>
 
-      <section class="lmy_detail-progress" id="lmy-detail-progress" hidden>
-        <div class="lmy_detail-progress-head">
-          <span>我的阅读进度</span>
-          <span id="lmy-detail-progress-text">0%</span>
-        </div>
-        <div class="lmy_detail-progress-bar">
-          <span id="lmy-detail-progress-fill"></span>
-        </div>
-      </section>
+        <section class="lmy_bd-stats">
+          <div class="lmy_bd-stat">
+            <span class="lmy_bd-stat-value" id="lmy-bd-readers">1.2万人</span>
+            <span class="lmy_bd-stat-label">阅读</span>
+            <span class="lmy_bd-stat-sub">书友在读</span>
+          </div>
+          <div class="lmy_bd-stat">
+            <span class="lmy_bd-stat-value" id="lmy-bd-progress">未开始</span>
+            <span class="lmy_bd-stat-label">我的阅读</span>
+            <span class="lmy_bd-stat-sub" id="lmy-bd-progress-sub">去读一读</span>
+          </div>
+          <div class="lmy_bd-stat">
+            <span class="lmy_bd-stat-value" id="lmy-bd-words">0万字</span>
+            <span class="lmy_bd-stat-label">字数</span>
+            <span class="lmy_bd-stat-sub">已出版</span>
+          </div>
+          <div class="lmy_bd-stat">
+            <span class="lmy_bd-stat-value">©</span>
+            <span class="lmy_bd-stat-label">版权信息</span>
+            <span class="lmy_bd-stat-sub">微信读书</span>
+          </div>
+        </section>
 
-      <section class="lmy_detail-section" id="lmy-detail-section" hidden>
-        <h3 class="lmy_detail-section-title">内容简介</h3>
-        <p class="lmy_detail-intro" id="lmy-detail-intro"></p>
-      </section>
+        <section class="lmy_bd-card">
+          <div class="lmy_bd-card-head">
+            <h3>微信读书推荐值</h3>
+            <button class="lmy_bd-ghost-btn" type="button">写点评</button>
+          </div>
+          <div class="lmy_bd-rating-body">
+            <div class="lmy_bd-rating-score" id="lmy-bd-score">0%</div>
+            <div class="lmy_bd-rating-bars">
+              <div class="lmy_bd-rating-row">
+                <span>推荐</span><i><b id="lmy-bd-bar-rec"></b></i>
+              </div>
+              <div class="lmy_bd-rating-row">
+                <span>一般</span><i><b id="lmy-bd-bar-mid"></b></i>
+              </div>
+              <div class="lmy_bd-rating-row">
+                <span>不行</span><i><b id="lmy-bd-bar-bad"></b></i>
+              </div>
+            </div>
+          </div>
+          <div class="lmy_bd-chips" id="lmy-bd-chips"></div>
+        </section>
 
-      <div class="lmy_detail-actions">
-        <a class="lmy_detail-btn lmy_detail-btn--ghost" href="discover.html">返回发现</a>
-        <a class="lmy_detail-btn lmy_detail-btn--primary" href="shelf.html">前往书架</a>
+        <section class="lmy_bd-reviews" id="lmy-bd-reviews"></section>
+        <button class="lmy_bd-more-btn" type="button" id="lmy-bd-review-more" hidden>查看更多精彩点评</button>
+
+        <section class="lmy_bd-quotes">
+          <h3 class="lmy_bd-section-title">热门划线</h3>
+          <div class="lmy_bd-quote-scroll" id="lmy-bd-quote-scroll"></div>
+          <button class="lmy_bd-more-btn" type="button" id="lmy-bd-quote-more" hidden></button>
+        </section>
       </div>
-    </div>
+    </main>
+
+    <footer class="lmy_bd-bottom">
+      <button class="lmy_bd-bottom-icon" type="button" aria-label="AI 问书">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="lmy_bd-bottom-icon" type="button" aria-label="目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+      <a class="lmy_bd-read-btn" id="lmy-bd-read-btn" href="reader.html">阅读</a>
+    </footer>
   </div>
 
   <script src="js/lmy_api.js"></script>

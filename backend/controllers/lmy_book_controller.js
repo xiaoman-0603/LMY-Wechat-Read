@@ -39,7 +39,7 @@ const lmy_book_list = async (lmy_req, lmy_res) => {
 const lmy_book_detail = async (lmy_req, lmy_res) => {
   try {
     const [lmy_rows] = await lmy_pool.query(
-      'SELECT lmy_id, lmy_title, lmy_author, lmy_cover, lmy_category, lmy_rating, lmy_word_count, lmy_intro FROM lmy_book WHERE lmy_id = ? LIMIT 1',
+      'SELECT lmy_id, lmy_title, lmy_author, lmy_country, lmy_translator, lmy_cover, lmy_category, lmy_rating, lmy_word_count, lmy_intro FROM lmy_book WHERE lmy_id = ? LIMIT 1',
       [lmy_req.params.lmy_id]
     );
 
@@ -53,7 +53,40 @@ const lmy_book_detail = async (lmy_req, lmy_res) => {
   }
 };
 
+// GET /api/books/:lmy_id/reviews 书籍书评（关联用户昵称与头像）
+const lmy_book_reviews = async (lmy_req, lmy_res) => {
+  try {
+    const [lmy_rows] = await lmy_pool.query(
+      'SELECT r.lmy_id, r.lmy_content, r.lmy_like_count, r.lmy_comment_count, r.lmy_recommend, r.lmy_created_at, ' +
+        'u.lmy_id AS lmy_user_id, u.lmy_nickname, u.lmy_avatar ' +
+        'FROM lmy_book_review r JOIN lmy_user u ON u.lmy_id = r.lmy_user_id ' +
+        'WHERE r.lmy_book_id = ? ORDER BY r.lmy_like_count DESC, r.lmy_id DESC',
+      [lmy_req.params.lmy_id]
+    );
+    return lmy_res.json({ code: 0, msg: '获取成功', data: { lmy_total: lmy_rows.length, lmy_list: lmy_rows } });
+  } catch (lmy_err) {
+    console.error('[书籍书评失败]', lmy_err.message);
+    return lmy_res.status(500).json({ code: 1, msg: '服务器内部错误', data: null });
+  }
+};
+
+// GET /api/books/:lmy_id/quotes 书籍热门划线
+const lmy_book_quotes = async (lmy_req, lmy_res) => {
+  try {
+    const [lmy_rows] = await lmy_pool.query(
+      'SELECT lmy_id, lmy_key, lmy_text, lmy_people, lmy_created_at FROM lmy_quote WHERE lmy_book_id = ? ORDER BY lmy_people DESC, lmy_id ASC',
+      [lmy_req.params.lmy_id]
+    );
+    return lmy_res.json({ code: 0, msg: '获取成功', data: { lmy_total: lmy_rows.length, lmy_list: lmy_rows } });
+  } catch (lmy_err) {
+    console.error('[热门划线失败]', lmy_err.message);
+    return lmy_res.status(500).json({ code: 1, msg: '服务器内部错误', data: null });
+  }
+};
+
 module.exports = {
   lmy_book_list,
   lmy_book_detail,
+  lmy_book_reviews,
+  lmy_book_quotes,
 };
