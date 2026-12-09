@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--
+  姓名：刘美怡 | 学号：24002120211 |
+  时间：2026-12-04 | 大模型：DeepSeek-V4.1-Flash
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微信读书 · 项目首页 | 刘美怡</title>
+  <link rel="stylesheet" href="css/lmy_index.css" />
+</head>
+<body>
+  <!-- Canvas 背景动画 -->
+  <canvas id="lmy-bg-canvas" class="lmy-bg-canvas" aria-hidden="true"></canvas>
+  <div class="lmy-bg-glow lmy-bg-glow--left" aria-hidden="true"></div>
+  <div class="lmy-bg-glow lmy-bg-glow--right" aria-hidden="true"></div>
+
+  <main class="lmy-shell">
+    <header class="lmy-header">
+      <p class="lmy-header__tag">网页设计 · 三级项目</p>
+      <h1 class="lmy-header__title">微信读书</h1>
+      <p class="lmy-header__subtitle">WeChat Reading · 模仿站点</p>
+      <ul class="lmy-meta">
+        <li class="lmy-meta__item">姓名：刘美怡</li>
+        <li class="lmy-meta__item">学号：24002120211</li>
+        <li class="lmy-meta__item">类别：微信读书（模仿）</li>
+      </ul>
+    </header>
+
+    <nav class="lmy-nav" aria-label="页面导航">
+      <div class="lmy-nav__head">
+        <h2 class="lmy-nav__title">页面导航</h2>
+        <span class="lmy-nav__count">共 10 个页面</span>
+      </div>
+
+      <ul class="lmy-nav__list">
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="index.html">
+            <span class="lmy-nav__index">01</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">项目首页</span>
+              <span class="lmy-nav__desc">站点入口 · 当前页面</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="login.html">
+            <span class="lmy-nav__index">02</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">登录</span>
+              <span class="lmy-nav__desc">手机号 + 密码登录</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="shelf.html">
+            <span class="lmy-nav__index">03</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">书架</span>
+              <span class="lmy-nav__desc">一级首页 · 书架列表</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="discover.html">
+            <span class="lmy-nav__index">04</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">阅读</span>
+              <span class="lmy-nav__desc">发现 · 推荐列表</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="friends.html">
+            <span class="lmy-nav__index">05</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">书友</span>
+              <span class="lmy-nav__desc">社区 · 书友动态</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="profile.html">
+            <span class="lmy-nav__index">06</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">我的</span>
+              <span class="lmy-nav__desc">个人中心 · 登录状态</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="admin.html">
+            <span class="lmy-nav__index">07</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">后台管理</span>
+              <span class="lmy-nav__desc">桌面端 · 数据与内容管理</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="reader.html?lmy_id=5">
+            <span class="lmy-nav__index">08</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">阅读页</span>
+              <span class="lmy-nav__desc">沉浸式正文 · 点击显示工具栏</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="settings.html">
+            <span class="lmy-nav__index">09</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">设置</span>
+              <span class="lmy-nav__desc">个人中心 · 阅读与账号设置</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+        <li class="lmy-nav__item">
+          <a class="lmy-nav__card" href="ai.html?lmy_id=5">
+            <span class="lmy-nav__index">10</span>
+            <span class="lmy-nav__body">
+              <span class="lmy-nav__name">AI 问书</span>
+              <span class="lmy-nav__desc">阅读助手 · 硅基流动大模型</span>
+            </span>
+            <span class="lmy-nav__arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+
+      <p class="lmy-nav__tip">后续完成的页面会在此处追加超链接入口。</p>
+    </nav>
+
+    <footer class="lmy-footer">
+      <p>课程作业 · 仅用于教学演示 · © 2026 刘美怡 24002120211</p>
+    </footer>
+  </main>
+
+  <script src="js/lmy_bg.js"></script>
+</body>
+</html>
