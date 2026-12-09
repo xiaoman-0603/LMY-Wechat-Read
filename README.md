@@ -29,7 +29,7 @@ Node.js + Express + MySQL 完成后端，属于课程作业性质的教学演示
 │   ├── app.js           # 服务入口（端口 8211）
 │   └── .env             # 数据库凭据（不纳入版本管理）
 ├── AGENTS.md            # 项目开发规则
-└── readme.md
+└── README.md
 ```
 
 ## 本地运行
