@@ -2169,7 +2169,20 @@ body {
     transition: none;
 }
 
-.lmy_bd-shelf-icon svg {
+.lmy_bd-shelf-icon svg,
+.lmy_bd-shelf-icon img {
+    width: 22px;
+    height: 22px;
+}
+
+.lmy_bd-shelf-icon img,
+.lmy_bd-bottom-icon img {
+    display: block;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+
+.lmy_bd-bottom-icon img {
     width: 22px;
     height: 22px;
 }
