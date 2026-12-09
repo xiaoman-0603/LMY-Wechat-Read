@@ -504,6 +504,65 @@
     }, 180);
   });
 
+  // 阅读时长：进入阅读页开始计时，每分钟写入一次数据库
+  var lmy_read_seconds = 0;
+  var lmy_read_sent_minutes = 0;
+
+  function lmy_send_reading_minutes(lmy_minutes) {
+    if (!lmy_minutes || lmy_minutes < 1) {
+      return;
+    }
+    var lmy_token = window.lmyApi.lmy_get_token();
+    if (!lmy_token) {
+      return;
+    }
+    fetch('/api/reading/record', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: 'Bearer ' + lmy_token
+      },
+      body: JSON.stringify({ lmy_minutes: lmy_minutes }),
+      keepalive: true
+    })
+      .then(function (lmy_response) {
+        return lmy_response.json();
+      })
+      .then(function (lmy_data) {
+        console.log('[阅读时长] 本次记录 ' + lmy_minutes + ' 分钟', lmy_data);
+      })
+      .catch(function (lmy_err) {
+        console.error('[阅读时长] 记录失败', lmy_err);
+      });
+  }
+
+  // 把未上报的整分钟数写入数据库
+  function lmy_flush_reading() {
+    var lmy_minutes = Math.floor(lmy_read_seconds / 60) - lmy_read_sent_minutes;
+    if (lmy_minutes > 0) {
+      lmy_read_sent_minutes += lmy_minutes;
+      lmy_send_reading_minutes(lmy_minutes);
+    }
+  }
+
+  function lmy_start_reading_timer() {
+    window.setInterval(function () {
+      if (document.visibilityState === 'visible') {
+        lmy_read_seconds += 1;
+      }
+      lmy_flush_reading();
+    }, 1000);
+
+    window.addEventListener('pagehide', lmy_flush_reading);
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') {
+        lmy_flush_reading();
+      }
+    });
+  }
+
+  lmy_start_reading_timer();
+
   var lmy_params = new URLSearchParams(window.location.search);
   var lmy_book_id = Number(lmy_params.get('lmy_id')) || 5;
 

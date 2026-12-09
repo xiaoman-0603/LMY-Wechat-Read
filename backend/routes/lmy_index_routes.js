@@ -10,6 +10,7 @@ const lmy_shelf_routes = require('./lmy_shelf_routes');
 const lmy_profile_routes = require('./lmy_profile_routes');
 const lmy_post_routes = require('./lmy_post_routes');
 const lmy_quote_routes = require('./lmy_quote_routes');
+const lmy_reading_routes = require('./lmy_reading_routes');
 const lmy_admin_routes = require('./lmy_admin_routes');
 
 const lmy_router = express.Router();
@@ -34,6 +35,9 @@ lmy_router.use('/posts', lmy_post_routes);
 
 // 段评（公开）
 lmy_router.use('/quotes', lmy_quote_routes);
+
+// 阅读时长（需登录）
+lmy_router.use('/reading', lmy_reading_routes);
 
 // 后台管理（需登录且为管理员）
 lmy_router.use('/admin', lmy_admin_routes);
