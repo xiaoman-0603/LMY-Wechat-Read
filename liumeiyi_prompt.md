@@ -128,3 +128,4 @@
 | 2026-12-09 16:54 | 标题的ai替换成这个图标`frontend/images/6666.png` | DeepSeek-V4.1-Flash |
 | 2026-12-09 17:02 | key肯定要写进后端啊。不写进 AGENTS.md、不提交到 Git（.env 必须在 .gitignore 里） | DeepSeek-V4.1-Flash |
 | 2026-12-09 17:20 | 帮我统一 README 文件 | DeepSeek-V4.1-Flash |
+| 2026-12-09 17:35 | 根据文档，看我还有什么要求不符合；先补READEM | DeepSeek-V4.1-Flash |
