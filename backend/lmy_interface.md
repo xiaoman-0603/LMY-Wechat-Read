@@ -931,3 +931,100 @@ lmy_category=文学     // 按分类筛选
 
 - 说明：`lmy_country` 为单字国籍；国籍为「中」或 `lmy_translator` 为空时，详情页只显示作者
 - 修改时间：2026-12-09 13:30
+
+---
+
+## GET /api/books/:lmy_id（2026-12-09 更新：返回阅读人数）
+
+- 接口路径：`/api/books/:lmy_id`
+- HTTP 方法：`GET`
+- 请求参数（路径参数）：`lmy_id=5`
+- 响应格式（节选）：
+
+```json
+{
+  "code": 0,
+  "msg": "获取成功",
+  "data": {
+    "lmy_id": 5,
+    "lmy_title": "春雪",
+    "lmy_author": "三岛由纪夫",
+    "lmy_country": "日",
+    "lmy_translator": "陈德文",
+    "lmy_rating": "9.1",
+    "lmy_word_count": "26.4",
+    "lmy_read_count": 12300,
+    "lmy_intro": "丰饶之海的第一部，清冷而绚烂。"
+  }
+}
+```
+
+- 说明：详情页「阅读」人数来自 `lmy_read_count`，大于等于一万时显示为 `1.2万人`
+- 修改时间：2026-12-09 14:20
+
+---
+
+## POST /api/shelf
+
+- 接口路径：`/api/shelf`
+- HTTP 方法：`POST`
+- 请求参数（`application/json`，需登录）：
+
+```json
+{ "lmy_book_id": 5 }
+```
+
+- 响应格式：
+
+```json
+{ "code": 0, "msg": "已加入书架", "data": { "lmy_in_shelf": 1 } }
+```
+
+- 说明：已存在时不重复插入；书籍不存在返回 `{ "code": 1, "msg": "书籍不存在" }`
+- 修改时间：2026-12-09 14:33
+
+---
+
+## DELETE /api/shelf/:lmy_book_id
+
+- 接口路径：`/api/shelf/:lmy_book_id`
+- HTTP 方法：`DELETE`
+- 请求参数：路径参数 `lmy_book_id`，需登录
+- 响应格式：
+
+```json
+{ "code": 0, "msg": "已移出书架", "data": { "lmy_in_shelf": 0 } }
+```
+
+- 修改时间：2026-12-09 14:33
+
+---
+
+## POST /api/reading/record
+
+- 接口路径：`/api/reading/record`
+- HTTP 方法：`POST`
+- 请求参数：请求头 `Authorization: Bearer <lmy_token>`；Body（`application/json`）：
+
+```json
+{ "lmy_minutes": 1 }
+```
+
+- 说明：阅读页进入后开始计时，按整分钟累计上报；每次同时累加到用户累计阅读时长与本周阅读时长，单次最多 600 分钟。
+- 响应格式：
+
+```json
+{
+  "code": 0,
+  "msg": "阅读时长已记录",
+  "data": {
+    "lmy_added": 1,
+    "lmy_read_minutes": 957,
+    "lmy_week_minutes": 1
+  }
+}
+```
+
+- 未登录（HTTP 401）：`{ "code": 401, "msg": "未登录或登录已过期", "data": null }`
+- 修改时间：2026-12-09 14:53
+

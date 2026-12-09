@@ -377,3 +377,23 @@ UPDATE `lmy_book` SET `lmy_country` = '日', `lmy_translator` = '陈德文' WHER
 UPDATE `lmy_book` SET `lmy_country` = '中', `lmy_translator` = NULL WHERE `lmy_title` = '树犹如此';
 ```
 
+## 2026-12-09 14:20 书籍表增加阅读人数
+
+```sql
+ALTER TABLE `lmy_book`
+  ADD COLUMN `lmy_read_count` int unsigned NOT NULL DEFAULT '0' COMMENT '阅读人数' AFTER `lmy_word_count`;
+
+UPDATE `lmy_book` SET `lmy_read_count` = 12000 WHERE `lmy_id` = 1;
+UPDATE `lmy_book` SET `lmy_read_count` = 8600 WHERE `lmy_id` = 2;
+UPDATE `lmy_book` SET `lmy_read_count` = 5400 WHERE `lmy_id` = 3;
+UPDATE `lmy_book` SET `lmy_read_count` = 9800 WHERE `lmy_id` = 4;
+UPDATE `lmy_book` SET `lmy_read_count` = 12300 WHERE `lmy_id` = 5;
+UPDATE `lmy_book` SET `lmy_read_count` = 7200 WHERE `lmy_id` = 6;
+UPDATE `lmy_book` SET `lmy_read_count` = 15600 WHERE `lmy_id` = 7;
+UPDATE `lmy_book` SET `lmy_read_count` = 4300 WHERE `lmy_id` = 8;
+UPDATE `lmy_book` SET `lmy_read_count` = 6100 WHERE `lmy_id` = 9;
+UPDATE `lmy_book` SET `lmy_read_count` = 18000 WHERE `lmy_id` = 11;
+UPDATE `lmy_book` SET `lmy_read_count` = 8900 WHERE `lmy_id` = 12;
+UPDATE `lmy_book` SET `lmy_read_count` = 5100 WHERE `lmy_id` = 13;
+```
+
